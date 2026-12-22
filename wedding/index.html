@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arjun &amp; Vaishnavi | Royal Wedding Invitation</title>
-  <meta name="description" content="Wedding Invitation of Chi. Arjun Chakravarthy & Chi.Sow. Vaishnavi — Wedding Evening: Feb 24, 2027 | Muhurtham: Feb 25, 2027 at 3:19 A.M. IST" />
+  <meta name="description" content="Wedding Invitation of Chi. Arjun Chakravarthy & Chi.Sow. Vaishnavi — Wedding: Feb 24, 2027, 6:00 P.M. | Muhurtham: Feb 25, 2027 at 3:19 A.M. IST" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#2A050B" />
   <link rel="icon" href="/favicon.png" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Arjun &amp; Vaishnavi Wedding" />
   <meta property="og:title" content="Arjun &amp; Vaishnavi | Wedding Invitation" />
-  <meta property="og:description" content="You are warmly invited &mdash; 24&ndash;25 Feb 2027, Yellareddy, Telangana." />
+  <meta property="og:description" content="You are warmly invited &mdash; 24&ndash;25 Feb 2027, Ongole, Andhra Pradesh &bull; Reception 28 Feb, Yellareddy." />
   <meta property="og:url" content="https://arjunchakri.github.io/wedding/" />
   <meta property="og:image" content="https://arjunchakri.github.io/wedding/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -30,7 +30,7 @@
   <!-- Google Fonts: Cinzel Decorative, Cinzel, Cormorant Garamond, Plus Jakarta Sans | Ramabhadra & Noto Serif Telugu -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Ramabhadra&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Ramabhadra&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -121,8 +121,9 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: goldSweep 6s ease-in-out infinite;
+      background-position: 30% 50%;
     }
+    h1.gold-shimmer, .cv-couple.gold-shimmer { animation: goldSweep 6s ease-in-out infinite; }
 
     /* Ornate Main Temple Card */
     .temple-card {
@@ -137,18 +138,45 @@
 
     /* Highlighted Wedding Date Badge & Card */
     @keyframes auraPulse {
-      0%, 100% {
-        box-shadow: 0 0 22px rgba(212, 175, 55, 0.25), inset 0 0 18px rgba(243, 216, 124, 0.08);
-      }
-      50% {
-        box-shadow: 0 0 40px rgba(243, 216, 124, 0.5), inset 0 0 24px rgba(243, 216, 124, 0.16);
-      }
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
     }
     .featured-wedding-card {
       background: linear-gradient(145deg, rgba(89, 13, 24, 0.95) 0%, rgba(42, 5, 11, 0.95) 100%);
       border: 1.5px solid #F3D87C;
-      animation: auraPulse 4s ease-in-out infinite;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
+      position: relative;
     }
+    .featured-wedding-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      box-shadow: 0 0 40px rgba(243, 216, 124, 0.5), inset 0 0 24px rgba(243, 216, 124, 0.16);
+      opacity: 0.3; animation: auraPulse 4s ease-in-out infinite;
+    }
+
+
+    /* Per-event colour themes (cards share one layout) */
+    .theme-wedding {
+      --ev-a: #F3D87C; --ev-line: rgba(243,216,124,.32);
+      background: radial-gradient(120% 80% at 50% 0%, rgba(40,130,96,.38) 0%, transparent 60%), linear-gradient(150deg, #0f4a38 0%, #072a1f 55%, #04190f 100%);
+      border-color: #E3C76A; box-shadow: 0 0 24px rgba(60,170,120,.28), 0 10px 26px rgba(0,0,0,.4);
+    }
+    .theme-wedding::after { box-shadow: 0 0 40px rgba(120,230,170,.38), inset 0 0 24px rgba(120,230,170,.12); }
+    .theme-reception {
+      --ev-a: #F7BFCD; --ev-line: rgba(247,191,205,.32);
+      background: radial-gradient(120% 80% at 50% 0%, rgba(190,70,130,.36) 0%, transparent 60%), linear-gradient(150deg, #5b1a4c 0%, #31102f 55%, #1d081f 100%);
+      border-color: #EFA3B9; box-shadow: 0 0 24px rgba(220,100,150,.28), 0 10px 26px rgba(0,0,0,.4);
+    }
+    .theme-reception::after { box-shadow: 0 0 40px rgba(247,150,185,.4), inset 0 0 24px rgba(247,150,185,.12); }
+    .event-card.theme-wedding > div.absolute { background: linear-gradient(135deg,#F7E39A,#D4AF37); color: #06281d; }
+    .event-card.theme-reception > div.absolute { background: linear-gradient(135deg,#FBD3DE,#E58AA6); color: #3a0a22; }
+    .event-card[class*="theme-"] p.text-2xl { color: var(--ev-a); }
+    .event-card[class*="theme-"] .border-t { border-color: var(--ev-line); }
+    .event-card[class*="theme-"] svg.text-temple-lightgold { color: var(--ev-a); }
+    .event-card[class*="theme-"] button.border { border-color: var(--ev-line); color: var(--ev-a); }
+    .event-card[class*="theme-"] button.border:hover { background: color-mix(in srgb, var(--ev-a) 14%, transparent); }
+    .event-card[class*="theme-"] .avatar { box-shadow: 0 0 0 3px var(--ev-line), 0 6px 16px rgba(0,0,0,.5); border-color: var(--ev-a); }
+    .theme-reception .btn-gold { background: linear-gradient(135deg, #FBD3DE 0%, #E58AA6 55%, #B5476B 100%); color: #3a0a22; }
+    .theme-wedding .btn-gold { color: #06281d; }
 
     /* Silk Ivory Panel for Bride & Groom */
     .ivory-panel {
@@ -298,20 +326,30 @@
 
     /* February 2027 Calendar Styling */
     @keyframes calGlowPulse {
-      0%, 100% { box-shadow: 0 0 12px rgba(212, 175, 55, 0.38); }
-      50% { box-shadow: 0 0 24px rgba(243, 216, 124, 0.72); }
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
     }
     .cal-day-highlight {
       background: linear-gradient(145deg, #F3D87C 0%, #D4AF37 55%, #AA8022 100%);
       color: #2A050B;
       border: 1.5px solid #FFF4C4;
-      animation: calGlowPulse 3.6s ease-in-out infinite;
+      position: relative;
       transition: transform 0.25s var(--ease-silk), filter 0.25s var(--ease-silk);
+    }
+    .cal-day-highlight::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      box-shadow: 0 0 24px rgba(243, 216, 124, 0.72); opacity: 0.35;
+      animation: calGlowPulse 3.6s ease-in-out infinite;
     }
     .cal-day-highlight:hover {
       transform: translateY(-2px) scale(1.04);
       filter: brightness(1.05);
     }
+    .cal-day-highlight.cal-day-wedding { background: linear-gradient(145deg, #2fa97c 0%, #0f6a4c 55%, #08402f 100%); color: #F4FFF8; border-color: #A8F0CB; }
+    .cal-day-highlight.cal-day-wedding::after { box-shadow: 0 0 24px rgba(120, 230, 170, 0.65); }
+    .cal-day-highlight.cal-day-reception { background: linear-gradient(145deg, #FBD3DE 0%, #E58AA6 55%, #B5476B 100%); color: #3a0a22; border-color: #FFE6EC; }
+    .cal-day-highlight.cal-day-reception::after { box-shadow: 0 0 24px rgba(247, 150, 185, 0.7); }
+    .theme-reception h3.gold-shimmer { background-image: linear-gradient(115deg, #FBD3DE 0%, #EFA3B9 25%, #FFF0F4 50%, #D77795 75%, #FBD3DE 100%); background-size: 240% auto; }
     .cal-day-muhurtham {
       background: rgba(74, 10, 20, 0.65);
       border: 1.5px dashed rgba(243, 216, 124, 0.8);
@@ -331,6 +369,76 @@
     .cal-detail-strip {
       transition: opacity 0.3s var(--ease-silk), transform 0.3s var(--ease-silk);
     }
+
+    /* ---- pause work nobody can see ---- */
+    body.locked #top *, body.locked #petalLayer * { animation-play-state: paused !important; }
+    .js .reveal:not(.visible) * { animation-play-state: paused; }
+
+    /* ---- entrance choreography (starts once the envelope is open) ---- */
+    @keyframes staggerIn { from { opacity: 0; transform: translate3d(0, 20px, 0); } to { opacity: 1; transform: none; } }
+    @keyframes staggerInL { from { opacity: 0; transform: translate3d(-34px, 0, 0); } to { opacity: 1; transform: none; } }
+    @keyframes staggerInR { from { opacity: 0; transform: translate3d(34px, 0, 0); } to { opacity: 1; transform: none; } }
+    .js .hero-seq > * { opacity: 0; }
+    body.entered .hero-seq > * {
+      opacity: 1; animation: staggerIn 1s var(--ease-silk) backwards; animation-delay: calc(var(--i, 0) * 140ms);
+    }
+    body.entered .hero-seq > h1 {
+      animation: staggerIn 1s var(--ease-silk) backwards, goldSweep 6s ease-in-out infinite;
+      animation-delay: calc(var(--i, 0) * 140ms), 0s;
+    }
+    .js .stagger > * { opacity: 0; }
+    .js .reveal.visible .stagger > *, .js .reveal.visible.stagger > * {
+      opacity: 1; animation: staggerIn .8s var(--ease-silk) backwards; animation-delay: calc(var(--i, 0) * 110ms);
+    }
+    @media (min-width: 640px) {
+      .js .reveal.visible .stagger-x > :nth-child(odd), .js .reveal.visible.stagger-x > :nth-child(odd) { animation-name: staggerInL; }
+      .js .reveal.visible .stagger-x > :nth-child(even), .js .reveal.visible.stagger-x > :nth-child(even) { animation-name: staggerInR; }
+    }
+
+    /* ---- ornamental dividers draw themselves in ---- */
+    .js .draw-divider > div:first-child { transform: scaleX(0); transform-origin: right; }
+    .js .draw-divider > div:last-child { transform: scaleX(0); transform-origin: left; }
+    .js .draw-divider > svg { opacity: 0; transform: scale(.3) rotate(-90deg); }
+    .js .draw-divider.visible > div { transform: scaleX(1); transition: transform 1.1s var(--ease-silk) .25s; }
+    .js .draw-divider.visible > svg { opacity: 1; transform: none; transition: opacity .8s var(--ease-silk), transform .9s var(--ease-silk); }
+
+    /* ---- countdown digit tick ---- */
+    @keyframes tickIn { from { opacity: .15; transform: translateY(-40%); } to { opacity: 1; transform: none; } }
+    .tick { animation: tickIn .45s var(--ease-silk); }
+
+    /* ---- avatars ---- */
+    .avatar {
+      position: relative; display: block; border-radius: 9999px; overflow: hidden; cursor: pointer;
+      border: 2px solid #F3D87C; background: #2A050B; padding: 0;
+      box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 0 4px rgba(42,5,11,.9), 0 0 0 5.5px rgba(212,175,55,.55);
+      transition: transform .25s var(--ease-silk); -webkit-tap-highlight-color: transparent;
+    }
+    .avatar:active { transform: scale(.94); }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-float { animation: avatarBob 5s ease-in-out infinite; }
+    @keyframes avatarBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .heart-pop { position: fixed; z-index: 70; pointer-events: none; color: #E0A899; animation: heartUp 1.2s ease-out forwards; }
+    @keyframes heartUp {
+      0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx), -130px) scale(1.3) rotate(var(--rot)); }
+    }
+    .journey-train.moving img { animation: trainRock .45s ease-in-out infinite alternate; }
+    @keyframes trainRock { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+    .lb-stage { max-height: 68vh; max-width: 100%; width: fit-content; cursor: zoom-in; }
+    .lb-stage img { max-height: 68vh; max-width: 100%; width: auto; height: auto; object-fit: contain; transition: transform .35s var(--ease-silk), opacity .3s ease; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+    .lb-stage.zoomed { cursor: zoom-out; }
+    .lb-stage.zoomed img { transform: scale(2.2); }
+    .lb-stage img.lb-loading { opacity: 0; }
+    .lb-thumb { flex: none; width: 52px; height: 52px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; opacity: .55; transition: opacity .2s, border-color .2s, transform .2s; }
+    .lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lb-thumb.active { opacity: 1; border-color: #F3D87C; transform: translateY(-2px); }
+    .gal-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 2.6rem; height: 2.6rem; border-radius: 9999px; display: none; align-items: center; justify-content: center; font-size: 1.6rem; line-height: 1; color: #F3D87C; background: rgba(42,5,11,.88); border: 1px solid rgba(212,175,55,.7); cursor: pointer; transition: background .2s, color .2s; }
+    .gal-arrow:hover { background: #D4AF37; color: #2A050B; }
+    @media (min-width: 640px) { .gal-arrow { display: flex; } }
+    .gal-dot { width: 8px; height: 8px; border-radius: 9999px; background: rgba(212,175,55,.3); transition: width .3s var(--ease-silk), background .3s; border: 0; padding: 0; cursor: pointer; }
+    .gal-dot.active { width: 22px; background: #F3D87C; }
 
     .no-scrollbar { scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -373,10 +481,10 @@
       background: linear-gradient(160deg, #6b1226, #4A0A14 55%, #5c0e1d);
     }
     .cv-names {
-      position: absolute; left: 0; right: 0; bottom: 7%; padding: 0 1rem;
+      position: absolute; left: 0; right: 0; bottom: max(7%, 76px); padding: 0 1rem;
       text-align: center; display: flex; flex-direction: column; align-items: center; gap: .35rem;
     }
-    .cv-names .cv-couple { font-size: clamp(1.7rem, 7.5vw, 3.2rem); line-height: 1.2; filter: drop-shadow(0 2px 6px rgba(0,0,0,.7)); }
+    .cv-names .cv-couple { filter: drop-shadow(0 2px 6px rgba(0,0,0,.7)); }
     #seal {
       position: absolute; top: 52%; left: 50%; translate: -50% -50%;
       width: clamp(92px, 24vw, 128px); height: clamp(92px, 24vw, 128px);
@@ -405,13 +513,47 @@
       background: rgba(42,5,11,.6); color: #F3D87C; border: 1px solid rgba(212,175,55,.5);
       border-radius: 999px; padding: .3rem .9rem; font-size: .75rem; letter-spacing: .1em; cursor: pointer;
     }
+
+    /* Couple names: script, stacked */
+    .hero-names { display: flex; flex-direction: column; align-items: center; gap: .1rem; margin-top: .25rem; }
+    .hero-names .nm { display: block; width: fit-content; padding: .06em .12em .14em; line-height: 1.15; white-space: nowrap; }
+    body.lang-en .hero-names .nm { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(2.6rem, 11.5vw, 4.9rem); letter-spacing: .01em; }
+    body.lang-te .hero-names .nm { font-family: 'Ramabhadra', sans-serif; font-weight: 700; font-size: clamp(1.9rem, 8.2vw, 3.1rem); letter-spacing: .01em; line-height: 1.35; }
+    .hero-names .nm.gold-shimmer { animation: goldSweep 6s ease-in-out infinite; filter: drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
+    .hero-names .nm-amp { display: flex; align-items: center; gap: .9rem; width: min(78%, 20rem); color: #F3D87C; }
+    .hero-names .nm-amp i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #D4AF37); }
+    .hero-names .nm-amp i:last-child { background: linear-gradient(270deg, transparent, #D4AF37); }
+    .hero-names .nm-amp b { font: italic 600 1.9rem/1 'Cormorant Garamond', serif; text-shadow: 0 0 14px rgba(243,216,124,.5); }
+    @media (prefers-reduced-motion: reduce) { .hero-names .nm.gold-shimmer { animation: none; } }
+
+    /* Envelope: green-outfit avatars in the four corners */
+    .cv-av {
+      position: absolute; z-index: 2; width: clamp(58px, 17vw, 124px); aspect-ratio: 1; border-radius: 50%;
+      object-fit: cover; border: 2px solid #D4AF37; background: #2A050B;
+      box-shadow: 0 6px 16px rgba(0,0,0,.55), 0 0 0 4px rgba(42,5,11,.7), 0 0 0 5px rgba(243,216,124,.55);
+      transition: transform 1.1s ease-in, opacity .8s; animation: cvFloat 5s ease-in-out infinite;
+    }
+    .cv-av.tl { top: max(12px, env(safe-area-inset-top)); left: 12px; }
+    .cv-av.tr { top: max(12px, env(safe-area-inset-top)); right: 12px; animation-delay: -1.2s; }
+    .cv-av.bl { bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; animation-delay: -2.4s; }
+    .cv-av.br { bottom: max(12px, env(safe-area-inset-bottom)); right: 12px; animation-delay: -3.6s; }
+    @keyframes cvFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+    #cover.open .cv-av { opacity: 0; animation: none; }
+    #cover.open .cv-av.tl { transform: translate(-40px,-40px) scale(.7); }
+    #cover.open .cv-av.tr { transform: translate(40px,-40px) scale(.7); }
+    #cover.open .cv-av.bl { transform: translate(-40px,40px) scale(.7); }
+    #cover.open .cv-av.br { transform: translate(40px,40px) scale(.7); }
+    @media (min-width: 640px) { .cv-av { left: auto; right: auto; } .cv-av.tl, .cv-av.bl { left: 3vw; } .cv-av.tr, .cv-av.br { right: 3vw; } .cv-av.tl, .cv-av.tr { top: 3vh; } .cv-av.bl, .cv-av.br { bottom: 3vh; } }
+    @media (max-height: 560px) { .cv-av.bl, .cv-av.br { display: none; } .cv-av { width: 56px; } }
+    @media (prefers-reduced-motion: reduce) { .cv-av { animation: none; } }
+    .cv-names .cv-couple { font-family: 'Great Vibes', cursive !important; font-weight: 400 !important; font-size: clamp(2.6rem, 12vw, 4.8rem); line-height: 1.05; padding: .04em .1em .1em; }
+    @media (max-height: 560px) { .cv-names .cv-couple { font-size: clamp(1.8rem, 6vw, 2.6rem); } }
     #cover.open .cv-flap { transform: rotateX(172deg); }
     #cover.open #seal { opacity: 0; scale: 1.6; animation: none; }
     #cover.open #bow { transform: translateY(110vh) rotate(25deg); opacity: 0; }
     #cover.open #hint, #cover.open #skipOpen { opacity: 0; }
     @media (max-height: 560px) {
       .cv-names { bottom: 3%; gap: 0; }
-      .cv-names .cv-couple { font-size: clamp(1.3rem, 4.5vw, 2rem); }
       .cv-names .cv-extra { display: none; }
       #bow { display: none; }
       #seal { width: 74px; height: 74px; font-size: 1.15rem; }
@@ -429,11 +571,15 @@
   <!-- 0. ENVELOPE OPENER -->
   <div id="cover" role="dialog" aria-label="Wedding invitation envelope. Tap the seal to open.">
     <canvas id="satin" aria-hidden="true"></canvas>
+    <img class="cv-av tl" src="images/cv-tl.jpg" alt="" aria-hidden="true" width="124" height="124" />
+    <img class="cv-av tr" src="images/cv-tr.jpg" alt="" aria-hidden="true" width="124" height="124" />
+    <img class="cv-av bl" src="images/cv-bl.jpg" alt="" aria-hidden="true" width="124" height="124" />
+    <img class="cv-av br" src="images/cv-br.jpg" alt="" aria-hidden="true" width="124" height="124" />
     <button id="skipOpen" type="button">Skip &rsaquo;</button>
     <div class="cv-names">
       <p class="cv-extra font-teluguBody text-temple-lightgold text-sm sm:text-base">శ్రీరస్తు శుభమస్తు ॐ</p>
       <p class="cv-extra font-cinzel text-temple-rosegold text-[11px] sm:text-xs tracking-[0.3em] uppercase">A Beautiful Beginning</p>
-      <p class="cv-couple font-decorative gold-shimmer font-bold tracking-wide">Arjun<br>&amp; Vaishnavi</p>
+      <p class="cv-couple font-decorative gold-shimmer font-bold tracking-wide">Arjun<br><span style="margin-right:.22em">&amp;</span>Vaishnavi</p>
       <p class="font-cinzel text-temple-ivory/90 text-xs sm:text-sm tracking-[0.25em] uppercase">24 &ndash; 25 February 2027</p>
     </div>
     <div class="cv-flap" aria-hidden="true"><i></i></div>
@@ -542,7 +688,7 @@
       </div>
 
       <!-- 2. HERO SECTION -->
-      <header class="text-center relative z-10 mb-9 reveal visible">
+      <header class="hero-seq text-center relative z-10 mb-9 reveal visible">
         <!-- Flanking Brass Deepams & Goddess Lakshmi / Padmavathi Lotus Crest (No Ganesha) -->
         <div class="flex items-center justify-center gap-4 sm:gap-8 mb-3">
           <svg class="w-9 h-9 sm:w-11 sm:h-11 text-temple-gold lamp-glow" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -608,35 +754,16 @@
         </div>
 
         <!-- Couple Hero Names -->
-        <h1 class="display-font gold-shimmer text-2xl sm:text-4xl lg:text-5xl font-bold tracking-wide leading-tight i18n-fade" data-i18n="heroCouple">
-          Arjun Chakravarthy &amp; Vaishnavi
+        <h1 class="hero-names" aria-label="Arjun Chakravarthy and Vaishnavi">
+          <span class="nm gold-shimmer i18n-fade" data-i18n="heroGroom">Arjun Chakravarthy</span>
+          <span class="nm-amp" aria-hidden="true"><i></i><b>&amp;</b><i></i></span>
+          <span class="nm gold-shimmer i18n-fade" data-i18n="heroBride">Vaishnavi</span>
         </h1>
 
-        <!-- PROMINENT HIGHLIGHTED WEDDING DATE BADGE -->
-        <div class="featured-wedding-card inline-flex flex-col items-center rounded-2xl px-6 py-4 mt-5 max-w-md mx-auto">
-          <span class="text-[10px] sm:text-xs font-cinzel uppercase tracking-[0.22em] text-temple-rosegold font-semibold mb-1 i18n-fade" data-i18n="weddingBadgeLabel">
-            Save the Date &bull; Wedding
-          </span>
-          <p class="heading-font gold-shimmer text-base sm:text-xl font-bold tracking-wide i18n-fade" data-i18n="weddingHighlightDate">
-            Wednesday, 24 Feb 2027 &bull; Evening Celebrations
-          </p>
-          <div class="h-px w-3/4 bg-gradient-to-r from-transparent via-temple-gold/70 to-transparent my-2"></div>
-          <p class="text-xs sm:text-sm text-temple-ivory/95 font-medium i18n-fade" data-i18n="muhurthamHighlightLine">
-            Muhurtham: Early Morning of 25 Feb 2027 at 3:19 A.M. IST
-          </p>
-          <p class="text-[11px] sm:text-xs text-temple-rosegold/90 italic mt-1 i18n-fade" data-i18n="muhurthamNote">
-            (i.e. the night following Wednesday, 24 Feb)
-          </p>
-        </div>
-
-        <!-- Welcome Quote -->
-        <p class="quote-font italic text-temple-ivory/95 text-lg sm:text-xl lg:text-2xl max-w-lg lg:max-w-2xl mx-auto leading-relaxed mt-6 px-2 i18n-fade" data-i18n="quote">
-          &ldquo;Every love story is beautiful, but ours is our favorite. Step inside, share the joy, and bless our new beginning.&rdquo;
-        </p>
       </header>
 
       <!-- Ornamental Divider -->
-      <div class="flex items-center justify-center gap-3 my-8 opacity-85" aria-hidden="true">
+      <div class="draw-divider flex items-center justify-center gap-3 my-8 opacity-85" aria-hidden="true">
         <div class="h-px w-24 bg-gradient-to-r from-transparent to-temple-gold"></div>
         <svg class="w-5 h-5 text-temple-lightgold" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
@@ -644,37 +771,6 @@
         <div class="h-px w-24 bg-gradient-to-l from-transparent to-temple-gold"></div>
       </div>
 
-      <div class="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
-      <!-- 3. LIVE COUNTDOWN TIMER -->
-      <section class="text-center mb-12 reveal">
-        <p class="heading-font text-xs sm:text-sm uppercase tracking-[0.2em] text-temple-lightgold mb-4 i18n-fade" data-i18n="countdownTitle">
-          Counting Down to the Auspicious Muhurtham
-        </p>
-        <div id="cdGrid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
-          <div class="countdown-card rounded-2xl py-3.5 px-1">
-            <div id="cdDays" class="font-cinzel gold-shimmer text-2xl sm:text-3xl font-bold">00</div>
-            <div class="text-[10px] sm:text-xs text-temple-ivory/80 uppercase tracking-wider mt-1 i18n-fade" data-i18n="days">Days</div>
-          </div>
-          <div class="countdown-card rounded-2xl py-3.5 px-1">
-            <div id="cdHours" class="font-cinzel gold-shimmer text-2xl sm:text-3xl font-bold">00</div>
-            <div class="text-[10px] sm:text-xs text-temple-ivory/80 uppercase tracking-wider mt-1 i18n-fade" data-i18n="hours">Hours</div>
-          </div>
-          <div class="countdown-card rounded-2xl py-3.5 px-1">
-            <div id="cdMinutes" class="font-cinzel gold-shimmer text-2xl sm:text-3xl font-bold">00</div>
-            <div class="text-[10px] sm:text-xs text-temple-ivory/80 uppercase tracking-wider mt-1 i18n-fade" data-i18n="mins">Mins</div>
-          </div>
-          <div class="countdown-card rounded-2xl py-3.5 px-1">
-            <div id="cdSeconds" class="font-cinzel gold-shimmer text-2xl sm:text-3xl font-bold">00</div>
-            <div class="text-[10px] sm:text-xs text-temple-ivory/80 uppercase tracking-wider mt-1 i18n-fade" data-i18n="secs">Secs</div>
-          </div>
-        </div>
-        <p class="text-[11px] sm:text-xs text-temple-lightgold/85 mt-3 tracking-wide i18n-fade" data-i18n="countdownCaption">
-          Wedding evening on Feb 24 &bull; Muhurtham at 3:19 AM on Feb 25
-        </p>
-        <p id="cdDone" class="hidden heading-font gold-shimmer text-base sm:text-lg font-semibold tracking-wide max-w-md mx-auto leading-relaxed i18n-fade" data-i18n="countdownDone">
-          The auspicious hour is here &mdash; your blessings mean the world to us.
-        </p>
-      </section>
 
       <!-- 3.5 INTERACTIVE FEBRUARY 2027 CALENDAR -->
       <section class="mb-12 reveal" aria-labelledby="calendarHeading">
@@ -704,46 +800,129 @@
           <!-- Compact Legend -->
           <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-4 pt-4 border-t border-temple-gold/25 text-[11px] text-temple-ivory/85">
             <button type="button" onclick="selectCalendarDate(24)" class="flex items-center gap-1.5 hover:text-temple-lightgold transition-colors">
-              <span class="w-2.5 h-2.5 rounded-full bg-temple-lightgold border border-white/80 inline-block"></span>
-              <span class="i18n-fade" data-i18n="legendWedding">24 Feb – Wedding (Evening)</span>
+              <span class="w-2.5 h-2.5 rounded-full border border-white/80 inline-block" style="background:#2fa97c"></span>
+              <span class="i18n-fade" data-i18n="legendWedding">24 Feb – Wedding (6:00 P.M.)</span>
             </button>
             <button type="button" onclick="selectCalendarDate(25)" class="flex items-center gap-1.5 hover:text-temple-lightgold transition-colors">
               <span class="w-2.5 h-2.5 rounded-full border border-dashed border-temple-lightgold inline-block"></span>
               <span class="i18n-fade" data-i18n="legendMuhurtham">25 Feb – Muhurtham (3:19 A.M.)</span>
             </button>
             <button type="button" onclick="selectCalendarDate(28)" class="flex items-center gap-1.5 hover:text-temple-lightgold transition-colors">
-              <span class="w-2.5 h-2.5 rounded-full bg-temple-gold border border-white/80 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-full border border-white/80 inline-block" style="background:#E58AA6"></span>
               <span class="i18n-fade" data-i18n="legendReception">28 Feb – Reception (7:00 P.M.)</span>
             </button>
           </div>
         </div>
       </section>
 
-      </div>
 
-      <!-- 4. ELDERS' BLESSINGS -->
-      <section class="text-center mb-10 reveal">
-        <h2 class="heading-font gold-shimmer text-base sm:text-lg font-semibold uppercase tracking-widest mb-4 i18n-fade" data-i18n="blessingsTitle">
-          With the blessings of
-        </h2>
-        <div class="space-y-3.5 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4 text-sm sm:text-base leading-relaxed max-w-xl lg:max-w-3xl mx-auto">
-          <div class="bg-temple-deep/55 rounded-2xl py-3.5 px-5 border border-temple-gold/30">
-            <p class="font-semibold text-temple-lightgold i18n-fade" data-i18n="grandparents1">
-              Late Smt. &amp; Sri Nunugonda Annapurna - Venkataiah
-            </p>
-            <p class="text-xs sm:text-sm text-temple-ivory/80 mt-0.5 i18n-fade" data-i18n="grandparents1Sub">
-              (President's Award Recipient)
-            </p>
+
+      <!-- EVENT CARDS: one template, two events -->
+      <section class="stagger stagger-x grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12 reveal">
+        <div class="event-card theme-wedding featured-wedding-card rounded-2xl p-6 text-center flex flex-col relative overflow-hidden">
+          <div class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-temple-gold text-temple-deep text-[10px] font-cinzel font-bold uppercase tracking-wider i18n-fade" data-i18n="mainEventTag">Wedding</div>
+          <div class="flex justify-center mb-4"><button type="button" class="avatar avatar-float w-24 h-24" aria-label="Send love"><img src="images/av-full.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" /></button></div>
+          <h3 class="heading-font gold-shimmer text-lg font-bold uppercase tracking-wider mb-3 i18n-fade" data-i18n="weddingCardTitle">Wedding &amp; Muhurtham</h3>
+          <p class="text-temple-ivory font-semibold text-base i18n-fade" data-i18n="weddingDate">Wednesday, 24-02-2027</p>
+          <p class="text-temple-lightgold text-2xl font-bold mt-1 i18n-fade" data-i18n="weddingTime">6:00 P.M. onwards</p>
+          <div class="mt-4 pt-4 border-t border-temple-gold/30 flex items-start justify-center gap-2 text-temple-ivory/90 text-xs sm:text-sm leading-relaxed">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-temple-lightgold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="i18n-fade" data-i18n="weddingVenue">Police Kalyanamandapam, Sujatha Nagar, Ongole</span>
           </div>
-          <div class="bg-temple-deep/55 rounded-2xl py-3.5 px-5 border border-temple-gold/30">
-            <p class="font-semibold text-temple-lightgold i18n-fade" data-i18n="grandparents2">
-              Late Smt. &amp; Sri Kolipaka Tarabai - Dayakar
-            </p>
-            <p class="text-xs sm:text-sm text-temple-ivory/80 mt-0.5 i18n-fade" data-i18n="grandparents2Sub">
-              (Rtd LFF H.M)
-            </p>
+          <div class="mt-auto pt-5 flex flex-col gap-2.5">
+            <a id="weddingMapsBtn" aria-label="Open Ongole venue in Google Maps" href="https://maps.app.goo.gl/W4vaYkeBGrWZbY4K8" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="i18n-fade" data-i18n="mapsOngole">Ongole</span>
+            </a>
+            <button onclick="downloadICS('wedding')" class="w-full py-2 px-4 rounded-xl text-xs font-semibold border border-temple-gold/60 text-temple-lightgold hover:bg-temple-gold/15 transition-colors">
+              <span class="i18n-fade" data-i18n="addCalendar">Add to Calendar (.ics)</span>
+            </button>
+            <button onclick="openGoogleCalendar('wedding')" class="w-full py-2 px-4 rounded-xl text-xs font-semibold border border-temple-gold/60 text-temple-lightgold hover:bg-temple-gold/15 transition-colors">
+              <span class="i18n-fade" data-i18n="addGoogleCal">Add to Google Calendar</span>
+            </button>
           </div>
         </div>
+
+        <div class="event-card theme-reception featured-wedding-card rounded-2xl p-6 text-center flex flex-col relative overflow-hidden">
+          <div class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-temple-gold text-temple-deep text-[10px] font-cinzel font-bold uppercase tracking-wider i18n-fade" data-i18n="receptionTag">Reception</div>
+          <div class="flex justify-center mb-4"><button type="button" class="avatar avatar-float w-24 h-24" aria-label="Send love"><img src="images/av-wink.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" /></button></div>
+          <h3 class="heading-font gold-shimmer text-lg font-bold uppercase tracking-wider mb-3 i18n-fade" data-i18n="receptionTitle">Reception &amp; Dinner</h3>
+          <p class="text-temple-ivory font-semibold text-base i18n-fade" data-i18n="receptionDate">Sunday, 28-02-2027</p>
+          <p class="text-temple-lightgold text-2xl font-bold mt-1 i18n-fade" data-i18n="receptionTime">7:00 P.M. onwards</p>
+          <div class="mt-4 pt-4 border-t border-temple-gold/30 flex items-start justify-center gap-2 text-temple-ivory/90 text-xs sm:text-sm leading-relaxed">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-temple-lightgold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="i18n-fade" data-i18n="receptionVenue">Muthyapu Raghavulu Function Hall, Yellareddy</span>
+          </div>
+          <div class="mt-auto pt-5 flex flex-col gap-2.5">
+            <a id="receptionMapsBtn" aria-label="Open Yellareddy venue in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=Muthyapu+Raghavulu+Function+Hall,+Yellareddy" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="i18n-fade" data-i18n="mapsYellareddy">Yellareddy</span>
+            </a>
+            <button onclick="downloadICS('reception')" class="w-full py-2 px-4 rounded-xl text-xs font-semibold border border-temple-gold/60 text-temple-lightgold hover:bg-temple-gold/15 transition-colors">
+              <span class="i18n-fade" data-i18n="addCalendar">Add to Calendar (.ics)</span>
+            </button>
+            <button onclick="openGoogleCalendar('reception')" class="w-full py-2 px-4 rounded-xl text-xs font-semibold border border-temple-gold/60 text-temple-lightgold hover:bg-temple-gold/15 transition-colors">
+              <span class="i18n-fade" data-i18n="addGoogleCal">Add to Google Calendar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Muhurtham highlight (spans both cards) -->
+        <div class="sm:col-span-2 featured-wedding-card rounded-2xl px-5 py-4 text-center relative overflow-hidden">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-temple-rosegold font-cinzel font-semibold i18n-fade" data-i18n="muhurthamLabel">Muhurtham</p>
+          <p class="text-temple-ivory font-semibold text-sm sm:text-base mt-1 i18n-fade" data-i18n="muhurthamDate">Thursday, 25-02-2027 (Early Morning)</p>
+          <p class="heading-font gold-shimmer text-2xl sm:text-3xl font-bold mt-1 i18n-fade" data-i18n="muhurthamTime">3:19 A.M. IST</p>
+          <p class="text-[11px] sm:text-xs text-temple-rosegold/90 italic mt-1 i18n-fade" data-i18n="muhurthamNote">(i.e. the night following Wednesday, 24 Feb)</p>
+        </div>
+      </section>
+
+      <!-- Ornamental Divider -->
+      <div class="draw-divider flex items-center justify-center gap-3 my-8 opacity-85" aria-hidden="true">
+        <div class="h-px w-24 bg-gradient-to-r from-transparent to-temple-gold"></div>
+        <svg class="w-5 h-5 text-temple-lightgold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+        </svg>
+        <div class="h-px w-24 bg-gradient-to-l from-transparent to-temple-gold"></div>
+      </div>
+
+
+      <!-- 3. LIVE COUNTDOWN TIMER -->
+      <section class="text-center mb-12 reveal">
+        <div class="flex justify-center mb-5"><button type="button" class="avatar avatar-float w-24 h-24 sm:w-28 sm:h-28 " aria-label="Send love"><img src="images/av-heart.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" /></button></div>
+        <p class="heading-font text-xs sm:text-sm uppercase tracking-[0.2em] text-temple-lightgold mb-4 i18n-fade" data-i18n="countdownTitle">
+          Counting Down to the Auspicious Muhurtham
+        </p>
+        <div id="cdGrid" class="stagger grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+          <div class="countdown-card rounded-2xl py-3.5 px-1">
+            <div id="cdDays" class="font-cinzel gold-shimmer text-2xl sm:text-3xl font-bold">00</div>
+            <div class="text-[10px] sm:text-xs text-temple-ivory/80 uppercase tracking-wider mt-1 i18n-fade" data-i18n="days">Days</div>
+          </div>
+          <div class="countdown-card rounded-2xl py-3.5 px-1">
+            <div id="cdHours" class="font-cinzel gold-shimmer text-2xl sm:text-3xl font-bold">00</div>
+            <div class="text-[10px] sm:text-xs text-temple-ivory/80 uppercase tracking-wider mt-1 i18n-fade" data-i18n="hours">Hours</div>
+          </div>
+          <div class="countdown-card rounded-2xl py-3.5 px-1">
+            <div id="cdMinutes" class="font-cinzel gold-shimmer text-2xl sm:text-3xl font-bold">00</div>
+            <div class="text-[10px] sm:text-xs text-temple-ivory/80 uppercase tracking-wider mt-1 i18n-fade" data-i18n="mins">Mins</div>
+          </div>
+          <div class="countdown-card rounded-2xl py-3.5 px-1">
+            <div id="cdSeconds" class="font-cinzel gold-shimmer text-2xl sm:text-3xl font-bold">00</div>
+            <div class="text-[10px] sm:text-xs text-temple-ivory/80 uppercase tracking-wider mt-1 i18n-fade" data-i18n="secs">Secs</div>
+          </div>
+        </div>
+        <p class="text-[11px] sm:text-xs text-temple-lightgold/85 mt-3 tracking-wide i18n-fade" data-i18n="countdownCaption">
+          Wedding on Feb 24, 6:00 PM &bull; Muhurtham at 3:19 AM on Feb 25
+        </p>
+        <p id="cdDone" class="hidden heading-font gold-shimmer text-base sm:text-lg font-semibold tracking-wide max-w-md mx-auto leading-relaxed i18n-fade" data-i18n="countdownDone">
+          The auspicious hour is here &mdash; your blessings mean the world to us.
+        </p>
+      </section>
+
+      <!-- Welcome quote -->
+      <section class="text-center mb-12 reveal">
+        <p class="quote-font italic text-temple-ivory/95 text-lg sm:text-xl lg:text-2xl max-w-lg lg:max-w-2xl mx-auto leading-relaxed px-2 i18n-fade" data-i18n="quote">
+          &ldquo;Every love story is beautiful, but ours is our favorite. Step inside, share the joy, and bless our new beginning.&rdquo;
+        </p>
       </section>
 
       <!-- BRIDEGROOM & BRIDE SILK IVORY PANEL -->
@@ -787,112 +966,15 @@
         </div>
       </section>
 
-      <!-- 5. EVENT CARDS: WEDDING & MUHURTHAM (Highlighted) + RECEPTION -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12 reveal">
-        <!-- Featured Wedding & Muhurtham Card -->
-        <div class="featured-wedding-card rounded-2xl p-6 text-center flex flex-col justify-between relative overflow-hidden">
-          <div class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-temple-gold text-temple-deep text-[10px] font-cinzel font-bold uppercase tracking-wider i18n-fade" data-i18n="mainEventTag">
-            Wedding
-          </div>
-          <div>
-            <!-- Kalash SVG -->
-            <svg class="w-11 h-11 mx-auto mb-3 text-temple-lightgold" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M24 10 C19 10, 17 16, 24 19 C31 16, 29 10, 24 10 Z" fill="#FFE87C"/>
-              <path d="M14 22 C10 18, 13 13, 18 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M34 22 C38 18, 35 13, 30 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M16 22 H32 C36 27, 36 37, 24 41 C12 37, 12 27, 16 22 Z" stroke="currentColor" stroke-width="1.8" fill="rgba(212,175,55,0.2)"/>
-              <line x1="15" y1="22" x2="33" y2="22" stroke="#F3D87C" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <h3 class="heading-font gold-shimmer text-lg font-bold uppercase tracking-wider mb-3 i18n-fade" data-i18n="weddingCardTitle">
-              Wedding &amp; Muhurtham
-            </h3>
-            <p class="text-temple-ivory font-semibold text-base i18n-fade" data-i18n="weddingDate">
-              Wednesday, 24-02-2027
-            </p>
-            <p class="text-temple-rosegold text-xs sm:text-sm font-medium mt-0.5 i18n-fade" data-i18n="weddingTime">
-              Evening Celebrations
-            </p>
-            <div class="h-px w-2/3 mx-auto bg-temple-gold/40 my-3"></div>
-            <p class="text-[11px] uppercase tracking-widest text-temple-lightgold/80 font-semibold i18n-fade" data-i18n="muhurthamLabel">
-              Muhurtham
-            </p>
-            <p class="text-temple-ivory/95 text-sm font-medium mt-0.5 i18n-fade" data-i18n="muhurthamDate">
-              Thursday, 25-02-2027 (Early Morning)
-            </p>
-            <p class="text-temple-lightgold text-xl font-bold mt-1 i18n-fade" data-i18n="muhurthamTime">
-              3:19 A.M. IST
-            </p>
-            <p id="weddingVenueLine" class="hidden text-temple-ivory/90 text-xs sm:text-sm mt-3 leading-relaxed"></p>
-          </div>
-          <div class="mt-5 flex flex-col gap-2.5">
-          <div id="weddingMapsWrap" class="hidden">
-            <a id="weddingMapsBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-              </svg>
-              <span class="i18n-fade" data-i18n="venueMapsBtn">Open venue in Google Maps</span>
-            </a>
-          </div>
-          <button onclick="downloadICS('wedding')" class="btn-gold w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-            </svg>
-            <span class="i18n-fade" data-i18n="addCalendar">Add to Calendar (.ics)</span>
-          </button>
-          <button onclick="openGoogleCalendar('wedding')" class="w-full py-2 px-4 rounded-xl text-xs font-semibold border border-temple-gold/60 text-temple-lightgold hover:bg-temple-gold/15 transition-colors">
-            <span class="i18n-fade" data-i18n="addGoogleCal">Add to Google Calendar</span>
-          </button>
-          </div>
-        </div>
-
-        <!-- Reception / Dinner Card -->
-        <div class="bg-temple-deep/75 border border-temple-gold/60 rounded-2xl p-6 text-center flex flex-col justify-between shadow-xl">
-          <div>
-            <!-- Lamp SVG -->
-            <svg class="w-11 h-11 mx-auto mb-3 text-temple-lightgold" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M24 8 C28 15, 29 19, 24 23 C19 19, 20 15, 24 8 Z" fill="#FFE87C"/>
-              <path d="M18 24 H30 L27 36 H21 L18 24 Z" stroke="currentColor" stroke-width="1.8" fill="rgba(212,175,55,0.2)"/>
-              <line x1="15" y1="40" x2="33" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <line x1="24" y1="36" x2="24" y2="40" stroke="currentColor" stroke-width="2"/>
-            </svg>
-            <h3 class="heading-font gold-shimmer text-lg font-bold uppercase tracking-wider mb-3 i18n-fade" data-i18n="receptionTitle">
-              Reception / Dinner
-            </h3>
-            <p class="text-temple-ivory font-semibold text-base i18n-fade" data-i18n="receptionDate">
-              Sunday, 28-02-2027
-            </p>
-            <p class="text-temple-lightgold text-base font-bold mt-1 i18n-fade" data-i18n="receptionTime">
-              7:00 P.M. onwards
-            </p>
-            <p class="text-temple-ivory/90 text-xs sm:text-sm mt-3 leading-relaxed i18n-fade" data-i18n="receptionVenue">
-              Muthyapu Raghavulu Function Hall, Yellareddy.
-            </p>
-          </div>
-          <div class="mt-5 flex flex-col gap-2.5">
-            <a href="https://www.google.com/maps/search/?api=1&query=Muthyapu+Raghavulu+Function+Hall,+Yellareddy" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-              </svg>
-              <span class="i18n-fade" data-i18n="openMaps">Open in Google Maps</span>
-            </a>
-            <button onclick="downloadICS('reception')" class="w-full py-2 px-4 rounded-xl text-xs font-semibold border border-temple-gold/60 text-temple-lightgold hover:bg-temple-gold/15 transition-colors">
-              <span class="i18n-fade" data-i18n="addReceptionCal">+ Add to Calendar (.ics)</span>
-            </button>
-            <button onclick="openGoogleCalendar('reception')" class="w-full py-2 px-4 rounded-xl text-xs font-semibold border border-temple-gold/60 text-temple-lightgold hover:bg-temple-gold/15 transition-colors">
-              <span class="i18n-fade" data-i18n="addGoogleCal">Add to Google Calendar</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
       <!-- Ornamental Divider -->
-      <div class="flex items-center justify-center gap-3 my-8 opacity-85" aria-hidden="true">
+      <div class="draw-divider flex items-center justify-center gap-3 my-8 opacity-85" aria-hidden="true">
         <div class="h-px w-24 bg-gradient-to-r from-transparent to-temple-gold"></div>
         <svg class="w-5 h-5 text-temple-lightgold" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
         </svg>
         <div class="h-px w-24 bg-gradient-to-l from-transparent to-temple-gold"></div>
       </div>
+
 
       <!-- 6. OUR STORY: ARTWORK + GOOGLE PHOTOS ALBUM + VIDEOS -->
       <section id="storySection" class="mb-12 reveal" aria-labelledby="storyHeading">
@@ -908,8 +990,29 @@
           </p>
         </div>
 
+        <!-- Journey: the train couple travels as you scroll -->
+        <div id="journey" class="relative mx-auto max-w-xl mb-7 pt-12" aria-hidden="true">
+          <div id="journeyTrack" class="relative mx-9 h-[3px] rounded-full bg-temple-gold/25">
+            <div id="journeyFill" class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-temple-gold to-temple-lightgold" style="width:0%"></div>
+            <span class="absolute -top-[4px] -left-1 w-[11px] h-[11px] rounded-full bg-temple-lightgold"></span>
+            <span class="absolute -top-[4px] -right-1 w-[11px] h-[11px] rounded-full bg-temple-lightgold"></span>
+            <div id="journeyTrain" class="journey-train absolute bottom-2 left-0 -ml-7 will-change-transform">
+              <img src="images/av-train.jpg" alt="" width="360" height="470" loading="lazy" decoding="async" class="w-14 h-14 rounded-full object-cover border-2 border-temple-lightgold shadow-xl" style="object-position:50% 38%" />
+            </div>
+          </div>
+          <div class="flex justify-between mt-3 text-[11px] uppercase tracking-[0.18em] text-temple-lightgold heading-font">
+            <span class="i18n-fade" data-i18n="journeyFrom">Nizamabad</span>
+            <span class="i18n-fade" data-i18n="journeyTo">Ongole</span>
+          </div>
+        </div>
+
         <!-- Artwork carousel (swipe sideways) -->
-        <div id="galleryGrid" class="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-pl-1 no-scrollbar pb-1 -mx-1 px-1"></div>
+        <div class="relative">
+          <button type="button" class="gal-arrow" style="left:-.4rem" aria-label="Previous photos" onclick="scrollGallery(-1)">&#8249;</button>
+          <div id="galleryGrid" class="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-pl-1 no-scrollbar pb-1 -mx-1 px-1"></div>
+          <button type="button" class="gal-arrow" style="right:-.4rem" aria-label="Next photos" onclick="scrollGallery(1)">&#8250;</button>
+        </div>
+        <div id="galleryDots" class="flex justify-center items-center gap-1.5 mt-3" aria-hidden="true"></div>
 
         <!-- Google Photos album preview (thumbnails are self-hosted copies) -->
         <a href="https://photos.app.goo.gl/7wUbvxH2PQKCxaFW8" target="_blank" rel="noopener noreferrer"
@@ -933,7 +1036,7 @@
         </a>
 
         <!-- Videos (open on YouTube) -->
-        <div class="grid gap-4 mt-5 lg:grid-cols-2">
+        <div class="stagger grid gap-4 mt-5 lg:grid-cols-2">
           <div>
             <a href="https://youtu.be/_9JfHvOOI6U" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube" class="yt-card group relative block w-full aspect-video rounded-2xl overflow-hidden border border-temple-gold/55 bg-temple-deep shadow-xl">
               <img src="https://i.ytimg.com/vi/_9JfHvOOI6U/hqdefault.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -965,6 +1068,7 @@
 
       <!-- RSVP / FAMILY CONTACTS (auto-hidden until CONFIG.contacts is filled) -->
       <section id="rsvpSection" class="hidden text-center mb-12 reveal">
+        <div class="flex justify-center mb-4"><button type="button" class="avatar avatar-float w-20 h-20 " aria-label="Send love"><img src="images/av-side.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" /></button></div>
         <h3 class="heading-font gold-shimmer text-sm sm:text-base font-semibold uppercase tracking-widest mb-2 i18n-fade" data-i18n="rsvpTitle">
           Kindly Confirm Your Presence
         </h3>
@@ -976,6 +1080,7 @@
 
       <!-- SHARE -->
       <section class="text-center mb-12 reveal">
+        <div class="flex justify-center mb-4"><button type="button" class="avatar avatar-float w-20 h-20 " aria-label="Send love"><img src="images/av-chin.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" /></button></div>
         <h3 class="heading-font gold-shimmer text-sm sm:text-base font-semibold uppercase tracking-widest mb-3 i18n-fade" data-i18n="shareTitle">
           Share this invitation
         </h3>
@@ -1012,15 +1117,34 @@
         </div>
       </section>
 
+      <!-- 4. ELDERS' BLESSINGS -->
+      <section class="text-center mt-12 mb-2 reveal">
+        <h2 class="heading-font gold-shimmer text-base sm:text-lg font-semibold uppercase tracking-widest mb-4 i18n-fade" data-i18n="blessingsTitle">
+          With the blessings of
+        </h2>
+        <div class="stagger stagger-x space-y-3.5 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4 text-sm sm:text-base leading-relaxed max-w-xl lg:max-w-3xl mx-auto">
+          <div class="bg-temple-deep/55 rounded-2xl py-3.5 px-5 border border-temple-gold/30">
+            <p class="font-semibold text-temple-lightgold i18n-fade" data-i18n="grandparents1">
+              Late Smt. &amp; Sri Nunugonda Annapurna - Venkataiah
+            </p>
+            <p class="text-xs sm:text-sm text-temple-ivory/80 mt-0.5 i18n-fade" data-i18n="grandparents1Sub">
+              (President's Award Recipient)
+            </p>
+          </div>
+          <div class="bg-temple-deep/55 rounded-2xl py-3.5 px-5 border border-temple-gold/30">
+            <p class="font-semibold text-temple-lightgold i18n-fade" data-i18n="grandparents2">
+              Late Smt. &amp; Sri Kolipaka Tarabai - Dayakar
+            </p>
+            <p class="text-xs sm:text-sm text-temple-ivory/80 mt-0.5 i18n-fade" data-i18n="grandparents2Sub">
+              (Rtd LFF H.M)
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- 7. FOOTER -->
       <footer class="text-center mt-12 pt-7 border-t border-temple-gold/35">
-        <div class="mx-auto w-14 h-14 rounded-full border border-temple-gold/60 flex items-center justify-center mb-3 bg-temple-deep/60">
-          <svg class="w-7 h-7 text-temple-lightgold" viewBox="0 0 64 48" fill="none" aria-hidden="true">
-            <path d="M32 40 C16 32, 10 18, 16 10 C24 14, 28 24, 32 40 Z" stroke="currentColor" stroke-width="1.6" fill="rgba(212,175,55,0.28)"/>
-            <path d="M32 40 C48 32, 54 18, 48 10 C40 14, 36 24, 32 40 Z" stroke="currentColor" stroke-width="1.6" fill="rgba(212,175,55,0.28)"/>
-            <path d="M32 38 C24 26, 24 12, 32 4 C40 12, 40 26, 32 38 Z" stroke="#F3D87C" stroke-width="1.8" fill="rgba(212,175,55,0.52)"/>
-          </svg>
-        </div>
+        <div class="flex justify-center mb-3"><button type="button" class="avatar avatar-float w-16 h-16 " aria-label="Send love"><img src="images/av-heart.jpg" alt="" width="360" height="360" loading="lazy" decoding="async" /></button></div>
         <p class="font-decorative gold-shimmer text-sm tracking-[0.25em] font-semibold mb-1">A &amp; V</p>
         <p class="text-xs text-temple-ivory/75 i18n-fade" data-i18n="footerNote">
           With love, Arjun &amp; Vaishnavi &bull; arjunchakri.github.io/wedding
@@ -1031,25 +1155,27 @@
   </main>
 
   <!-- Full-Screen Lightbox Modal with Prev / Next / Keyboard -->
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery" onclick="closeLightbox(event)" class="fixed inset-0 z-[60] bg-black/92 backdrop-blur-md hidden items-center justify-center p-4">
-    <button onclick="closeLightbox(event, true)" aria-label="Close Lightbox" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-temple-maroon border border-temple-gold text-temple-lightgold flex items-center justify-center hover:bg-temple-gold hover:text-temple-deep transition-colors text-xl font-bold">
-      &times;
-    </button>
-    <button onclick="navigateLightbox(-1, event)" aria-label="Previous Image" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-temple-maroon/90 border border-temple-gold text-temple-lightgold flex items-center justify-center hover:bg-temple-gold hover:text-temple-deep transition-colors text-lg">
-      &#8249;
-    </button>
-    <div class="max-w-3xl w-full text-center px-8">
-      <div id="lightboxContent" class="rounded-2xl overflow-hidden border-2 border-temple-gold/70 bg-temple-deep shadow-2xl mx-auto max-h-[75vh] flex items-center justify-center"></div>
-      <p id="lightboxCaption" class="font-cinzel text-temple-lightgold text-sm sm:text-base mt-4 tracking-wider"></p>
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery" onclick="closeLightbox(event)" class="fixed inset-0 z-[60] bg-black/92 backdrop-blur-md hidden flex-col items-center justify-center p-3 sm:p-6">
+    <div class="absolute top-4 left-4 sm:left-6 px-3 py-1 rounded-full bg-black/55 border border-temple-gold/40 text-temple-lightgold text-xs font-cinzel tracking-wider"><span id="lightboxCount"></span></div>
+    <button onclick="closeLightbox(event, true)" aria-label="Close" class="absolute top-4 right-4 sm:right-6 w-10 h-10 rounded-full bg-temple-maroon border border-temple-gold text-temple-lightgold flex items-center justify-center hover:bg-temple-gold hover:text-temple-deep transition-colors text-xl font-bold">&times;</button>
+    <button onclick="navigateLightbox(-1, event)" aria-label="Previous photo" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-temple-maroon/90 border border-temple-gold text-temple-lightgold flex items-center justify-center hover:bg-temple-gold hover:text-temple-deep transition-colors text-2xl">&#8249;</button>
+    <div class="w-full max-w-5xl text-center">
+      <div id="lightboxContent" class="lb-stage mx-auto rounded-2xl overflow-hidden border-2 border-temple-gold/70 bg-temple-deep shadow-2xl flex items-center justify-center"></div>
+      <p id="lightboxCaption" class="font-cinzel text-temple-lightgold text-sm sm:text-base mt-3 tracking-wider"></p>
+      <p class="text-[11px] text-temple-ivory/60 mt-1 hidden sm:block">Click the photo to zoom &bull; arrow keys to browse &bull; Esc to close</p>
+      <div id="lightboxThumbs" class="no-scrollbar mt-3 flex gap-2 justify-start sm:justify-center overflow-x-auto px-1 pb-1"></div>
     </div>
-    <button onclick="navigateLightbox(1, event)" aria-label="Next Image" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-temple-maroon/90 border border-temple-gold text-temple-lightgold flex items-center justify-center hover:bg-temple-gold hover:text-temple-deep transition-colors text-lg">
-      &#8250;
-    </button>
+    <button onclick="navigateLightbox(1, event)" aria-label="Next photo" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-temple-maroon/90 border border-temple-gold text-temple-lightgold flex items-center justify-center hover:bg-temple-gold hover:text-temple-deep transition-colors text-2xl">&#8250;</button>
   </div>
 
   <script>
     // Our Story artwork (files live in wedding/images/)
     const GALLERY_IMAGES = [
+      {
+        src: "images/story-couple.jpg",
+        titleEn: "Arjun & Vaishnavi",
+        titleTe: "అర్జున్ & వైష్ణవి"
+      },
       {
         src: "images/story-train.jpg",
         titleEn: "Nizamabad Express to Ongole",
@@ -1078,8 +1204,9 @@
     const CONFIG = {
       siteUrl: "https://arjunchakri.github.io/wedding/",
       // Wedding / Muhurtham venue (leave blank to hide the venue line + map button)
-      weddingVenueName: "",        // e.g. "Sri Venkateswara Kalyana Mandapam, Yellareddy"
-      weddingVenueMapsQuery: "",   // e.g. "Sri Venkateswara Kalyana Mandapam Yellareddy"
+      weddingVenueName: "Police Kalyanamandapam, Sujatha Nagar, Ongole",
+      weddingMapsUrl: "https://maps.app.goo.gl/W4vaYkeBGrWZbY4K8",  // direct Google Maps link (takes priority)
+      weddingVenueMapsQuery: "",   // optional: used only when weddingMapsUrl is empty
       // RSVP contacts (leave empty to hide the RSVP section)
       contacts: []                 // e.g. [{ name: "Arjun", phone: "+919XXXXXXXXX" }]
     };
@@ -1091,8 +1218,8 @@
         start: "20270224T123000Z", // 24 Feb 2027, 6:00 PM IST
         end: "20270224T230000Z",   // 25 Feb 2027, 4:30 AM IST
         summary: "Wedding & Muhurtham - Arjun Chakravarthy & Vaishnavi",
-        description: "Sreerastu Subhamastu Om. Wedding celebrations on Wed 24 Feb 2027 evening; auspicious Muhurtham on Thu 25 Feb 2027 at 3:19 AM IST. Details: " + "https://arjunchakri.github.io/wedding/",
-        location: () => CONFIG.weddingVenueName || "Yellareddy, Telangana",
+        description: "Sreerastu Subhamastu Om. Wedding on Wed 24 Feb 2027 from 6:00 PM at Police Kalyanamandapam, Ongole; auspicious Muhurtham on Thu 25 Feb 2027 at 3:19 AM IST. Details: " + "https://arjunchakri.github.io/wedding/",
+        location: () => (CONFIG.weddingVenueName || "Ongole") + ", Andhra Pradesh",
         file: "arjun-vaishnavi-wedding-muhurtham.ics"
       },
       reception: {
@@ -1112,29 +1239,27 @@
         ambientOn: "Glow On",
         ambientOff: "Subtle",
         invocation: "Sreerastu Subhamastu Om.",
-        heroCouple: "Arjun Chakravarthy & Vaishnavi",
-        weddingBadgeLabel: "Save the Date • Wedding",
-        weddingHighlightDate: "Wednesday, 24 Feb 2027 • Evening Celebrations",
-        muhurthamHighlightLine: "Muhurtham: Early Morning of 25 Feb 2027 at 3:19 A.M. IST",
+        heroGroom: "Arjun Chakravarthy",
+        heroBride: "Vaishnavi",
         quote: "“Every love story is beautiful, but ours is our favorite. Step inside, share the joy, and bless our new beginning.”",
         countdownTitle: "Counting Down to the Auspicious Muhurtham",
-        countdownCaption: "Wedding evening on Feb 24 • Muhurtham at 3:19 AM on Feb 25",
+        countdownCaption: "Wedding on Feb 24, 6:00 PM • Muhurtham at 3:19 AM on Feb 25",
         days: "Days",
         hours: "Hours",
         mins: "Mins",
         secs: "Secs",
         calEyebrow: "Save the Dates",
         calMonthTitle: "February 2027",
-        legendWedding: "24 Feb – Wedding (Evening)",
+        legendWedding: "24 Feb – Wedding (6:00 P.M.)",
         legendMuhurtham: "25 Feb – Muhurtham (3:19 A.M.)",
         legendReception: "28 Feb – Reception (7:00 P.M.)",
         calBadgeWedding: "Wedding",
         calBadgeReception: "Reception",
         calBadgeMuhurtham: "3:19 AM",
         calDetail24Title: "Wednesday, 24 Feb 2027 • Wedding",
-        calDetail24Meta: "Evening Celebrations • Yellareddy, Telangana",
+        calDetail24Meta: "6:00 P.M. onwards • Police Kalyanamandapam, Sujatha Nagar, Ongole",
         calDetail25Title: "Thursday, 25 Feb 2027 • Muhurtham",
-        calDetail25Meta: "Early Morning at 3:19 A.M. IST • Yellareddy, Telangana",
+        calDetail25Meta: "Early Morning at 3:19 A.M. IST • Ongole, Andhra Pradesh",
         calDetail28Title: "Sunday, 28 Feb 2027 • Reception / Dinner",
         calDetail28Meta: "7:00 P.M. onwards • Muthyapu Raghavulu Function Hall, Yellareddy",
         blessingsTitle: "With the blessings of",
@@ -1155,16 +1280,20 @@
         mainEventTag: "Wedding",
         weddingCardTitle: "Wedding & Muhurtham",
         weddingDate: "Wednesday, 24-02-2027",
-        weddingTime: "Evening Celebrations",
+        weddingTime: "6:00 P.M. onwards",
+        weddingVenue: "Police Kalyanamandapam, Sujatha Nagar, Ongole",
+        receptionTag: "Reception",
         muhurthamLabel: "Muhurtham",
         muhurthamDate: "Thursday, 25-02-2027 (Early Morning)",
         muhurthamTime: "3:19 A.M. IST",
         addCalendar: "Add to Calendar (.ics)",
-        receptionTitle: "Reception / Dinner",
+        receptionTitle: "Reception & Dinner",
         receptionDate: "Sunday, 28-02-2027",
         receptionTime: "7:00 P.M. onwards",
-        receptionVenue: "Muthyapu Raghavulu Function Hall, Yellareddy.",
+        receptionVenue: "Muthyapu Raghavulu Function Hall, Yellareddy",
         openMaps: "Open in Google Maps",
+        mapsOngole: "Ongole",
+        mapsYellareddy: "Yellareddy",
         addReceptionCal: "+ Add to Calendar (.ics)",
         invitedByTitle: "Invited by",
         invitedByName: "Nunugonda Anasuya Anjaneyulu (Rtd Teacher)",
@@ -1177,7 +1306,6 @@
         muhurthamNote: "(i.e. the night following Wednesday, 24 Feb)",
         countdownDone: "The auspicious hour is here — your blessings mean the world to us.",
         addGoogleCal: "Add to Google Calendar",
-        venueMapsBtn: "Open venue in Google Maps",
         rsvpTitle: "Kindly Confirm Your Presence",
         rsvpSubtitle: "Reach out to the family to let us know you are coming, or for any questions.",
         callBtn: "Call",
@@ -1187,41 +1315,41 @@
         shareCopy: "Copy link",
         toastCopied: "Link copied!",
         storyEyebrow: "Engagement • 26 Nov 2026",
+        journeyFrom: "Nizamabad",
+        journeyTo: "Ongole",
         storyTitle: "Our Story",
         storySubtitle: "A few frames from our engagement — tap any picture to view it full-screen.",
         albumTitle: "Vaishnavi Arjun Engagement Nov 26",
         albumSub: "View the full album on Google Photos",
         video1: "Engagement — Photo Film",
         video2: "Engagement — Trailer Cut",
-        shareMsg: "You are warmly invited to the wedding of Arjun Chakravarthy & Vaishnavi — 24–25 Feb 2027, Yellareddy."
+        shareMsg: "You are warmly invited to the wedding of Arjun Chakravarthy & Vaishnavi — 24–25 Feb 2027, Ongole. Reception: 28 Feb, Yellareddy."
       },
       te: {
         ambientOn: "శుభ వెలుగు",
         ambientOff: "వెలుగులు",
         invocation: "శ్రీరస్తు శుభమస్తు ॐ.",
-        heroCouple: "అర్జున్ చక్రవర్తి & వైష్ణవి",
-        weddingBadgeLabel: "వివాహ ఆహ్వానం",
-        weddingHighlightDate: "వివాహ తేదీ: 24-02-2027, బుధవారం సాయంత్రం",
-        muhurthamHighlightLine: "ముహూర్తం: 25-02-2027, గురువారం తెల్లవారుజామున 3-19 A.M.",
+        heroGroom: "అర్జున్ చక్రవర్తి",
+        heroBride: "వైష్ణవి",
         quote: "“ప్రతి ప్రేమ కథ అందమైనదే, కానీ మా కథ మాకు అత్యంత ఇష్టమైనది. మా ఆనందంలో భాగస్వాములై, మా నూతన జీవితాన్ని ఆశీర్వదించండి.”",
         countdownTitle: "శుభ ముహూర్తానికి మిగిలిన సమయం",
-        countdownCaption: "ఫిబ్రవరి 24 సాయంత్రం వివాహం • ఫిబ్రవరి 25 తెల్లవారుజామున 3:19 కు ముహూర్తం",
+        countdownCaption: "ఫిబ్రవరి 24 సాయంత్రం 6:00 కు వివాహం • ఫిబ్రవరి 25 తెల్లవారుజామున 3:19 కు ముహూర్తం",
         days: "రోజులు",
         hours: "గంటలు",
         mins: "నిమిషాలు",
         secs: "సెకన్లు",
         calEyebrow: "తేదీలను గుర్తుంచుకోండి",
         calMonthTitle: "ఫిబ్రవరి 2027",
-        legendWedding: "24 ఫిబ్రవరి – వివాహం (సాయంత్రం)",
+        legendWedding: "24 ఫిబ్రవరి – వివాహం (సాయంత్రం 6-00)",
         legendMuhurtham: "25 ఫిబ్రవరి – ముహూర్తం (3:19 A.M.)",
         legendReception: "28 ఫిబ్రవరి – విందు (7:00 P.M.)",
         calBadgeWedding: "వివాహం",
         calBadgeReception: "విందు",
         calBadgeMuhurtham: "3:19 AM",
         calDetail24Title: "బుధవారం, 24-02-2027 • వివాహం",
-        calDetail24Meta: "సాయంత్రం వేడుకలు • ఎల్లారెడ్డి, తెలంగాణ",
+        calDetail24Meta: "సాయంత్రం 6-00 P.M. • పోలీస్ కళ్యాణమండపం, సుజాత నగర్, ఒంగోలు",
         calDetail25Title: "గురువారం, 25-02-2027 • ముహూర్తం",
-        calDetail25Meta: "తెల్లవారుజామున 3-19 A.M. • ఎల్లారెడ్డి, తెలంగాణ",
+        calDetail25Meta: "తెల్లవారుజామున 3-19 A.M. • ఒంగోలు, ఆంధ్రప్రదేశ్",
         calDetail28Title: "ఆదివారం, 28-02-2027 • విందు",
         calDetail28Meta: "సాయంత్రం 7-00 P.M. • ముత్యపు రాఘవులు ఫంక్షన్ హాల్, ఎల్లారెడ్డి",
         blessingsTitle: "దీవెనలతో......",
@@ -1242,16 +1370,20 @@
         mainEventTag: "వివాహం",
         weddingCardTitle: "వివాహం & ముహూర్తం",
         weddingDate: "తేదీ: 24-02-2027, బుధవారం",
-        weddingTime: "సాయంత్రం వేడుకలు",
+        weddingTime: "సాయంత్రం 6-00 P.M. నుండి",
+        weddingVenue: "పోలీస్ కళ్యాణమండపం, సుజాత నగర్, ఒంగోలు",
+        receptionTag: "విందు",
         muhurthamLabel: "ముహూర్తం",
         muhurthamDate: "25-02-2027, గురువారం (తెల్లవారుజామున)",
         muhurthamTime: "3-19 A.M.",
         addCalendar: "క్యాలెండర్‌లో చేర్చండి (.ics)",
         receptionTitle: "విందు",
         receptionDate: "తేదీ: 28-02-2027, ఆదివారం",
-        receptionTime: "సమయం: సాయంత్రం 7-00 P.M.",
-        receptionVenue: "వేదిక: ముత్యపు రాఘవులు ఫంక్షన్ హాల్, ఎల్లారెడ్డి నందు.",
+        receptionTime: "సాయంత్రం 7-00 P.M. నుండి",
+        receptionVenue: "ముత్యపు రాఘవులు ఫంక్షన్ హాల్, ఎల్లారెడ్డి",
         openMaps: "గూగుల్ మ్యాప్స్‌లో చూడండి",
+        mapsOngole: "ఒంగోలు",
+        mapsYellareddy: "ఎల్లారెడ్డి",
         addReceptionCal: "+ క్యాలెండర్‌లో చేర్చండి (.ics)",
         invitedByTitle: "ఆహ్వానించువారు",
         invitedByName: "నునుగొండ అనసూయ ఆంజనేయులు (Rtd Teacher)",
@@ -1264,7 +1396,6 @@
         muhurthamNote: "(అనగా 24-02-2027 బుధవారం రాత్రి తరువాత)",
         countdownDone: "శుభ ముహూర్త సమయం ఆసన్నమైంది — మీ దీవెనలే మాకు మహాభాగ్యం.",
         addGoogleCal: "గూగుల్ క్యాలెండర్‌లో చేర్చండి",
-        venueMapsBtn: "వేదికను గూగుల్ మ్యాప్స్‌లో చూడండి",
         rsvpTitle: "మీ రాకను తెలియజేయండి",
         rsvpSubtitle: "మీ రాకను తెలియజేయడానికి లేదా ఏవైనా సందేహాల కోసం కుటుంబ సభ్యులను సంప్రదించండి.",
         callBtn: "కాల్ చేయండి",
@@ -1274,13 +1405,15 @@
         shareCopy: "లింక్ కాపీ చేయండి",
         toastCopied: "లింక్ కాపీ అయింది!",
         storyEyebrow: "నిశ్చితార్థం • 26-11-2026",
+        journeyFrom: "నిజామాబాద్",
+        journeyTo: "ఒంగోలు",
         storyTitle: "మా కథ",
         storySubtitle: "మా నిశ్చితార్థ వేడుకలోని కొన్ని జ్ఞాపకాలు — పూర్తి స్క్రీన్‌లో చూడటానికి ఏదైనా చిత్రంపై ట్యాప్ చేయండి.",
         albumTitle: "వైష్ణవి అర్జున్ నిశ్చితార్థం – నవంబర్ 26",
         albumSub: "పూర్తి ఆల్బమ్‌ను గూగుల్ ఫోటోస్‌లో చూడండి",
         video1: "నిశ్చితార్థం — ఫోటో వీడియో",
         video2: "నిశ్చితార్థం — ట్రైలర్",
-        shareMsg: "అర్జున్ చక్రవర్తి & వైష్ణవి వివాహ శుభకార్యానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము — 24–25 ఫిబ్రవరి 2027, ఎల్లారెడ్డి."
+        shareMsg: "అర్జున్ చక్రవర్తి & వైష్ణవి వివాహ శుభకార్యానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము — 24–25 ఫిబ్రవరి 2027, ఒంగోలు. విందు: 28 ఫిబ్రవరి, ఎల్లారెడ్డి."
       }
     };
 
@@ -1362,7 +1495,7 @@
 
           const baseClass = isMuhurtham
             ? 'cal-day-muhurtham'
-            : 'cal-day-highlight font-bold';
+            : `cal-day-highlight font-bold ${isWedding ? 'cal-day-wedding' : 'cal-day-reception'}`;
           const selectedClass = selectedCalDate === day ? ' cal-day-selected' : '';
 
           btn.className = `${baseClass}${selectedClass} rounded-xl py-1.5 sm:py-2 px-0.5 flex flex-col items-center justify-center min-h-[48px] sm:min-h-[56px] relative focus:outline-none`;
@@ -1412,6 +1545,7 @@
     function selectCalendarDate(day) {
       selectedCalDate = day;
       renderCalendar();
+      if (day === 24) burstHearts(lastPointer.x, lastPointer.y);
     }
 
     function updateCalendarDetailStrip(day) {
@@ -1452,6 +1586,15 @@
     // 2. Live Countdown Timer to Thursday, Feb 25, 2027 3:19 AM IST (+05:30)
     const targetTime = new Date("2027-02-25T03:19:00+05:30").getTime();
 
+    function setDigit(id, value) {
+      const el = document.getElementById(id);
+      if (el.textContent === value) return;
+      el.textContent = value;
+      el.classList.remove('tick');
+      void el.offsetWidth;
+      el.classList.add('tick');
+    }
+
     function updateCountdown() {
       const diff = targetTime - Date.now();
       if (diff <= 0) {
@@ -1464,10 +1607,10 @@
       const mins = Math.floor((diff / (1000 * 60)) % 60);
       const secs = Math.floor((diff / 1000) % 60);
 
-      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cdMinutes').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cdSeconds').textContent = String(secs).padStart(2, '0');
+      setDigit('cdDays', String(days).padStart(2, '0'));
+      setDigit('cdHours', String(hours).padStart(2, '0'));
+      setDigit('cdMinutes', String(mins).padStart(2, '0'));
+      setDigit('cdSeconds', String(secs).padStart(2, '0'));
     }
 
     // 3. Calendar: .ics download + Google Calendar link
@@ -1560,17 +1703,8 @@
 
     // 3c. Optional config-driven bits (venue + RSVP contacts)
     function applyConfig() {
-      const venueLine = document.getElementById('weddingVenueLine');
-      const mapsWrap = document.getElementById('weddingMapsWrap');
-      if (CONFIG.weddingVenueName) {
-        venueLine.textContent = CONFIG.weddingVenueName;
-        venueLine.classList.remove('hidden');
-      }
-      if (CONFIG.weddingVenueMapsQuery) {
-        document.getElementById('weddingMapsBtn').href =
-          'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.weddingVenueMapsQuery);
-        mapsWrap.classList.remove('hidden');
-      }
+      const btn = document.getElementById('weddingMapsBtn');
+      if (btn && CONFIG.weddingMapsUrl) btn.href = CONFIG.weddingMapsUrl;
     }
 
     function renderContacts() {
@@ -1649,24 +1783,79 @@
         card.append(img, caption);
         grid.appendChild(card);
       });
+      buildGalleryDots();
     }
+
+    function scrollGallery(dir) {
+      const grid = document.getElementById('galleryGrid');
+      grid.scrollBy({ left: dir * grid.clientWidth * 0.85, behavior: 'smooth' });
+    }
+
+    function buildGalleryDots() {
+      const grid = document.getElementById('galleryGrid');
+      const dots = document.getElementById('galleryDots');
+      if (!grid || !dots) return;
+      dots.innerHTML = '';
+      availableImages.forEach((_, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'gal-dot';
+        d.tabIndex = -1;
+        d.onclick = () => grid.children[i]?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+        dots.appendChild(d);
+      });
+      const sync = () => {
+        const left = grid.scrollLeft + 4;
+        let idx = 0;
+        [...grid.children].forEach((c, i) => { if (c.offsetLeft - grid.offsetLeft <= left + 40) idx = i; });
+        if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4) idx = grid.children.length - 1;
+        [...dots.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+      };
+      grid.onscroll = () => requestAnimationFrame(sync);
+      sync();
+    }
+
+    function lightboxTitle(item) { return currentLang === 'en' ? item.titleEn : item.titleTe; }
 
     function openLightbox(index) {
       currentLightboxIndex = index;
       const item = availableImages[index];
-      const title = currentLang === 'en' ? item.titleEn : item.titleTe;
+      const title = lightboxTitle(item);
       const box = document.getElementById('lightbox');
       const content = document.getElementById('lightboxContent');
-      const caption = document.getElementById('lightboxCaption');
-
+      content.classList.remove('zoomed');
       content.innerHTML = '';
       const img = document.createElement('img');
-      img.src = item.src;
       img.alt = title;
-      img.className = 'max-h-[72vh] w-auto object-contain';
-
+      img.className = 'lb-loading';
+      img.onload = () => img.classList.remove('lb-loading');
+      img.src = item.src;
       content.appendChild(img);
-      caption.textContent = `${title} (${index + 1}/${availableImages.length})`;
+      document.getElementById('lightboxCaption').textContent = title;
+      document.getElementById('lightboxCount').textContent = (index + 1) + ' / ' + availableImages.length;
+
+      const thumbs = document.getElementById('lightboxThumbs');
+      if (!thumbs.children.length) {
+        availableImages.forEach((it, i) => {
+          const t = document.createElement('button');
+          t.type = 'button';
+          t.className = 'lb-thumb';
+          t.setAttribute('aria-label', lightboxTitle(it));
+          t.onclick = (e) => { e.stopPropagation(); openLightbox(i); };
+          const ti = document.createElement('img');
+          ti.src = it.src; ti.alt = ''; ti.loading = 'lazy'; ti.decoding = 'async';
+          t.appendChild(ti);
+          thumbs.appendChild(t);
+        });
+      }
+      [...thumbs.children].forEach((t, i) => {
+        t.classList.toggle('active', i === index);
+        if (i === index) t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      });
+
+      // warm the neighbours so next/prev feels instant
+      [-1, 1].forEach(d => { const n = availableImages[(index + d + availableImages.length) % availableImages.length]; new Image().src = n.src; });
+
       box.classList.remove('hidden');
       box.classList.add('flex');
       document.body.style.overflow = 'hidden';
@@ -1686,6 +1875,17 @@
         document.body.style.overflow = '';
       }
     }
+
+    // Click / tap the photo to zoom into the spot you pressed
+    document.getElementById('lightboxContent').addEventListener('click', (e) => {
+      const stage = e.currentTarget;
+      const img = stage.querySelector('img');
+      if (!img) return;
+      const r = img.getBoundingClientRect();
+      img.style.setProperty('--ox', ((e.clientX - r.left) / r.width * 100) + '%');
+      img.style.setProperty('--oy', ((e.clientY - r.top) / r.height * 100) + '%');
+      stage.classList.toggle('zoomed');
+    });
 
     // Swipe left/right inside the lightbox (touch devices)
     (function () {
@@ -1749,20 +1949,77 @@
 
     // 6. Smooth Scroll Reveal Observer
     function initScrollReveal() {
-      const items = document.querySelectorAll('.reveal');
+      const items = document.querySelectorAll('.reveal, .draw-divider');
       if (!('IntersectionObserver' in window)) {
         items.forEach(el => el.classList.add('visible'));
         return;
       }
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      items.forEach(el => observer.observe(el));
+      const start = () => {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        items.forEach(el => observer.observe(el));
+      };
+      // Hold the reveals until the envelope is open so nothing plays behind it
+      if (document.body.classList.contains('locked')) window.addEventListener('invite:entered', start, { once: true });
+      else start();
+    }
+
+    // Hearts that float up when an avatar (or the 24th) is tapped
+    let lastPointer = { x: innerWidth / 2, y: innerHeight / 2 };
+    addEventListener('pointerdown', e => { lastPointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    function burstHearts(x, y) {
+      for (let i = 0; i < 8; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart-pop';
+        h.style.left = (x - 9 + (Math.random() * 24 - 12)) + 'px';
+        h.style.top = (y - 9) + 'px';
+        h.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+        h.style.setProperty('--rot', (Math.random() * 50 - 25) + 'deg');
+        h.style.animationDelay = (i * 60) + 'ms';
+        h.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1400 + i * 60);
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const av = e.target.closest('.avatar');
+      if (!av) return;
+      const r = av.getBoundingClientRect();
+      burstHearts(r.left + r.width / 2, r.top + r.height * 0.3);
+    });
+
+    // The train couple travels from Nizamabad to Ongole as you scroll
+    function initJourney() {
+      const strip = document.getElementById('journey');
+      if (!strip) return;
+      const track = document.getElementById('journeyTrack');
+      const fill = document.getElementById('journeyFill');
+      const train = document.getElementById('journeyTrain');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const r = strip.getBoundingClientRect(), vh = innerHeight;
+        const from = vh * 0.9, to = vh * 0.3;
+        const p = calm ? 1 : Math.max(0, Math.min(1, (from - r.top) / (from - to)));
+        train.style.transform = `translateX(${p * track.clientWidth}px)`;
+        fill.style.width = (p * 100) + '%';
+        train.classList.toggle('moving', p > 0.01 && p < 0.99);
+      };
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      if (!('IntersectionObserver' in window)) { update(); return; }
+      new IntersectionObserver(([en]) => {
+        if (en.isIntersecting) { addEventListener('scroll', onScroll, { passive: true }); update(); }
+        else removeEventListener('scroll', onScroll);
+      }, { rootMargin: '150px' }).observe(strip);
+      addEventListener('resize', onScroll);
+      update();
     }
 
     // =========================================================================
@@ -1853,6 +2110,9 @@
           document.body.classList.remove('locked');
           page.forEach(el => el && (el.inert = false));
           window.scrollTo(0, 0);
+          document.body.classList.add('entered');
+          window.dispatchEvent(new Event('invite:entered'));
+          setTimeout(() => document.querySelector('.hero-seq')?.classList.remove('hero-seq'), 3800);
         }, calm || skip ? 100 : 2200);
       }
       document.getElementById('seal').addEventListener('click', () => openInvite(false));
@@ -1861,6 +2121,18 @@
     })();
 
     document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.stagger, .hero-seq').forEach(c => [...c.children].forEach((ch, i) => ch.style.setProperty('--i', i)));
+      initJourney();
+      const heroImg = document.getElementById('heroAvatarImg');
+      if (heroImg && heroImg.parentElement) {
+        const wrap = heroImg.parentElement;
+        wrap.style.cursor = 'zoom-in';
+        wrap.setAttribute('role', 'button');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('aria-label', 'View photo');
+        wrap.addEventListener('click', () => openLightbox(0));
+        wrap.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(0); } });
+      }
       updateCountdown();
       setInterval(updateCountdown, 1000);
       applyConfig();

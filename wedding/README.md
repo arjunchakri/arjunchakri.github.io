@@ -13,7 +13,7 @@ Edit the `CONFIG` block near the top of the `<script>` in `index.html`:
 - `weddingVenueName` / `weddingVenueMapsQuery` — shows the venue + "Open in Google Maps" on the Wedding card.
 - `contacts` — `[{ name: "Arjun", phone: "+91XXXXXXXXXX" }]` shows the RSVP (Call / WhatsApp) section.
 
-Calendar times live in `EVENTS` (UTC; IST = UTC+5:30). Wedding evening start is assumed 6:00 PM IST.
+Calendar times live in `EVENTS` (UTC; IST = UTC+5:30). Wedding starts 6:00 PM IST (24 Feb); reception 7:00 PM IST (28 Feb).
 
 ## Link preview
 `og-image.jpg` (1200x630) is what WhatsApp/iMessage show. The page is `noindex` (not listed in Google);
