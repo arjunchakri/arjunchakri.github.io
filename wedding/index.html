@@ -442,6 +442,15 @@
     .avatar-float { animation: avatarBob 5s ease-in-out infinite; }
     @keyframes avatarBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     .heart-pop { position: fixed; z-index: 120; pointer-events: none; color: #F0A6B4; font-size:var(--heart-size,18px); filter:drop-shadow(0 2px 5px rgba(0,0,0,.3)); animation: heartUp 1.15s ease-out forwards; will-change:transform,opacity; }
+    .balloon-burst { position:fixed; z-index:121; left:var(--x); top:var(--y); width:var(--w); height:calc(var(--w) * 1.24); border-radius:52% 52% 48% 48%; pointer-events:none; opacity:0; transform:translate(-50%,-50%) scale(.25); box-shadow:inset -7px -8px 12px rgba(0,0,0,.13),inset 5px 5px 10px rgba(255,255,255,.42),0 5px 14px rgba(0,0,0,.16); animation:balloonFly 1.9s cubic-bezier(.18,.72,.25,1) forwards; }
+    .balloon-burst::before { content:""; position:absolute; width:18%; height:18%; border-radius:50%; background:inherit; left:41%; bottom:-7%; clip-path:polygon(50% 100%,0 0,100% 0); }
+    .balloon-burst::after { content:""; position:absolute; left:50%; top:100%; width:1px; height:var(--string); background:rgba(255,248,236,.72); transform:rotate(var(--tilt)); transform-origin:top; }
+    @keyframes balloonFly { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)} 12%{opacity:1} 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - var(--rise))) scale(1) rotate(var(--spin))} }
+    .scroll-float { animation:scrollFloat 6s ease-in-out infinite; }
+    @keyframes scrollFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    .reveal.visible { animation:revealGlow .8s ease both; }
+    @keyframes revealGlow { from{filter:brightness(.88)} to{filter:brightness(1)} }
+    @media (prefers-reduced-motion:reduce) { .balloon-burst,.heart-pop,.scroll-float { animation-duration:.01ms !important; } }
     @keyframes heartUp {
       0% { opacity: 0; transform: translate(0, 0) scale(.4); }
       15% { opacity: 1; }
@@ -2184,21 +2193,44 @@
     let scrollHeartQueued = false;
     const reducedHeartMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let touchLoveLevel = 0;
+    const balloonPalette = ['#E7A2B2','#D4AF37','#E9C7A0','#B8C9A8','#D98C8C'];
     function burstHearts(x, y, count = 6, strength = 1) {
-      const total = reducedHeartMotion ? Math.min(2, count) : count;
+      touchLoveLevel = Math.min(12, touchLoveLevel + 1);
+      const total = reducedHeartMotion ? Math.min(2, count) : Math.min(30, count + touchLoveLevel * 2);
       for (let i = 0; i < total; i++) {
         const h = document.createElement('span');
         h.className = 'heart-pop';
         h.setAttribute('aria-hidden', 'true');
-        h.style.left = (x - 9 + (Math.random() * 30 - 15)) + 'px';
-        h.style.top = (y - 9 + (Math.random() * 18 - 9)) + 'px';
-        h.style.setProperty('--dx', ((Math.random() * 120 - 60) * strength) + 'px');
-        h.style.setProperty('--rot', (Math.random() * 50 - 25) + 'deg');
-        h.style.setProperty('--heart-size', (12 + Math.random() * 13) + 'px');
-        h.style.animationDelay = (i * (reducedHeartMotion ? 35 : 48)) + 'ms';
+        h.style.left = (x - 9 + (Math.random() * 42 - 21)) + 'px';
+        h.style.top = (y - 9 + (Math.random() * 24 - 12)) + 'px';
+        h.style.setProperty('--dx', ((Math.random() * 180 - 90) * strength) + 'px');
+        h.style.setProperty('--rot', (Math.random() * 70 - 35) + 'deg');
+        h.style.setProperty('--heart-size', (16 + touchLoveLevel * 1.7 + Math.random() * 15) + 'px');
+        h.style.animationDelay = (i * (reducedHeartMotion ? 25 : 30)) + 'ms';
         h.innerHTML = '<svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
         document.body.appendChild(h);
-        setTimeout(() => h.remove(), reducedHeartMotion ? 850 : 1450);
+        setTimeout(() => h.remove(), reducedHeartMotion ? 500 : 1600);
+      }
+    }
+    function burstBalloons(x, y, amount = 9) {
+      if (reducedHeartMotion) return;
+      for (let i = 0; i < amount; i++) {
+        const b = document.createElement('span');
+        b.className = 'balloon-burst';
+        b.setAttribute('aria-hidden','true');
+        b.style.setProperty('--x', (x + (Math.random()*70-35)) + 'px');
+        b.style.setProperty('--y', (y + (Math.random()*44-22)) + 'px');
+        b.style.setProperty('--w', (18 + Math.random()*17) + 'px');
+        b.style.setProperty('--dx', (Math.random()*240-120) + 'px');
+        b.style.setProperty('--rise', (180 + Math.random()*240) + 'px');
+        b.style.setProperty('--string', (35 + Math.random()*35) + 'px');
+        b.style.setProperty('--tilt', (Math.random()*24-12) + 'deg');
+        b.style.setProperty('--spin', (Math.random()*50-25) + 'deg');
+        b.style.background = balloonPalette[Math.floor(Math.random()*balloonPalette.length)];
+        b.style.animationDelay = (i*35) + 'ms';
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(), 2300);
       }
     }
 
@@ -2207,7 +2239,8 @@
     addEventListener('pointerdown', e => {
       if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
       lastPointer = { x: e.clientX, y: e.clientY };
-      burstHearts(e.clientX, e.clientY, e.pointerType === 'touch' ? 7 : 5);
+      burstHearts(e.clientX, e.clientY, e.pointerType === 'touch' ? 8 : 6);
+      if (touchLoveLevel >= 2 || e.pointerType === 'touch') burstBalloons(e.clientX, e.clientY, Math.min(16, 6 + touchLoveLevel));
     }, { passive: true });
 
     // Scroll produces a gentle trail rather than a burst on every scroll event.
@@ -2335,6 +2368,13 @@
       function openInvite(skip) {
         if (opened) return; opened = true;
         if (window.startMusic) window.startMusic();
+        const seal = document.getElementById('seal');
+        const sealBox = seal.getBoundingClientRect();
+        const burstX = sealBox.left + sealBox.width / 2;
+        const burstY = sealBox.top + sealBox.height / 2;
+        burstHearts(burstX, burstY, 22, 1.25);
+        burstBalloons(burstX, burstY, 22);
+        setTimeout(() => { burstHearts(innerWidth/2, innerHeight*.42, 16, 1.35); burstBalloons(innerWidth/2, innerHeight*.42, 14); }, 380);
         cover.classList.add('open');
         if (!calm && !skip) requestAnimationFrame(t => fall(t, t));
         setTimeout(() => {
