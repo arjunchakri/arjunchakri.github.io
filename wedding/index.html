@@ -546,32 +546,6 @@
       color: #FFF8EC;
     }
     #cover.done { opacity: 0; visibility: hidden; pointer-events: none; }
-    /* A full invitation card rises out of the envelope before the cover dissolves. */
-    #flyingCard {
-      position:absolute; z-index:8; left:50%; bottom:max(13vh,76px);
-      width:min(68vw,420px); height:min(37vh,310px);
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      padding:1.25rem; text-align:center; color:#6d1b27;
-      border:2px solid rgba(181,138,67,.9); border-radius:8px;
-      background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.9),transparent 55%),linear-gradient(145deg,#fffaf0,#ead9b8);
-      box-shadow:0 18px 55px rgba(0,0,0,.55),inset 0 0 0 6px rgba(181,138,67,.12),inset 0 0 0 8px rgba(255,255,255,.55);
-      opacity:0; pointer-events:none; transform:translateX(-50%) rotateX(12deg) scale(.82);
-      transform-origin:center bottom; overflow:hidden;
-    }
-    #flyingCard::before,#flyingCard::after { content:"✦  ✧  ✦"; position:absolute; left:0; right:0; color:#b58a43; font-size:.8rem; letter-spacing:.6em; opacity:.85; }
-    #flyingCard::before { top:1rem; } #flyingCard::after { bottom:1rem; }
-    #flyingCard .cv-names { position:relative; inset:auto; padding:0; gap:.4rem; z-index:1; }
-    #flyingCard .cv-extra:first-child { color:#946d36; font-size:clamp(.55rem,2vw,.85rem); letter-spacing:.16em; }
-    #flyingCard .cv-extra:nth-child(2) { color:#946d36; font-size:.55rem; letter-spacing:.2em; }
-    #flyingCard .cv-couple { color:#6d1b27; font-family:'Great Vibes',cursive; font-size:clamp(2rem,7vw,3.7rem); line-height:1.05; text-shadow:0 2px 0 rgba(255,255,255,.65); }
-    #flyingCard .cv-names > p:last-child { color:#946d36; }
-    #cover.open #flyingCard { animation:invitationCardRise 1.85s .12s cubic-bezier(.2,.75,.18,1) both; }
-    @keyframes invitationCardRise {
-      0% { opacity:0; bottom:max(13vh,76px); width:min(68vw,420px); height:min(37vh,310px); transform:translateX(-50%) rotateX(18deg) scale(.82); filter:blur(2px); }
-      16% { opacity:1; filter:blur(0); }
-      68% { opacity:1; bottom:12vh; width:min(88vw,620px); height:min(68vh,680px); transform:translateX(-50%) rotateX(0) scale(1); }
-      100% { opacity:0; bottom:22vh; width:min(90vw,640px); height:min(70vh,700px); transform:translateX(-50%) rotateX(-3deg) scale(1.035); filter:blur(1px); }
-    }
     #satin { position: absolute; inset: 0; width: 100%; height: 100%; }
     #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 101; pointer-events: none; }
     .cv-flap {
@@ -836,7 +810,6 @@
     @media (prefers-reduced-motion:reduce) {
       #cover::after,.cv-letter,.cv-av,.hero-side-avatar,.hero-portrait-spark { animation:none !important; }
       #cover.open .cv-envelope-shell,#cover.open .cv-letter { animation:none !important; }
-      #cover.open #flyingCard { animation:none !important; opacity:0; }
     }
 
   </style>
@@ -847,7 +820,6 @@
   <!-- 0. ENVELOPE OPENER -->
   <div id="cover" role="dialog" aria-label="Wedding invitation envelope. Tap the seal to open.">
     <canvas id="satin" aria-hidden="true"></canvas>
-    <div id="flyingCard" aria-hidden="true"></div>
     <div class="cv-envelope-shell" aria-hidden="true">
       <div class="cv-letter">
         <span class="cv-letter-kicker">WITH THE BLESSINGS OF OUR FAMILIES</span>
@@ -2734,14 +2706,6 @@
         burstHearts(burstX, burstY, 22, 1.25);
         burstBalloons(burstX, burstY, 22);
         setTimeout(() => { burstHearts(innerWidth/2, innerHeight*.42, 16, 1.35); burstBalloons(innerWidth/2, innerHeight*.42, 14); }, 380);
-        const flyingCard = document.getElementById('flyingCard');
-        const coverNames = cover.querySelector('.cv-names');
-        if (flyingCard && coverNames && !calm && !skip) {
-          flyingCard.innerHTML = '';
-          const namesCopy = coverNames.cloneNode(true);
-          namesCopy.classList.add('cv-names');
-          flyingCard.appendChild(namesCopy);
-        }
         cover.classList.add('open');
         if (!calm && !skip) requestAnimationFrame(t => fall(t, t));
         setTimeout(() => {
