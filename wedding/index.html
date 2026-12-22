@@ -619,7 +619,7 @@
     <p id="hint">Tap the seal to open &bull; <span class="font-teluguBody normal-case tracking-normal">ముద్రను తాకండి</span></p>
   </div>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <audio id="bgm" src="audio/srirastu-subhamastu.mp3" loop preload="metadata"></audio>
+  <audio id="bgm" src="audio/srirastu-subhamastu.mp3" type="audio/mpeg" loop preload="auto"></audio>
   <button id="musicBtn" type="button" class="paused" aria-label="Pause music" title="Srirastu Subhamastu">
     <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
     <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>
@@ -2175,19 +2175,22 @@
         }, ms / steps);
       };
       const play = () => {
-        audio.volume = 0;
-        const p = audio.play();
-        if (p && p.then) p.then(() => { fadeTo(.6, 1800); sync(); }).catch(sync);
         wantPlaying = true;
+        // Avoid programmatic volume changes: iOS Safari handles them inconsistently.
+        const p = audio.play();
+        if (p && p.then) p.then(sync).catch(() => { wantPlaying = false; sync(); });
+        sync();
       };
+      // Keep the control available for a direct user tap if automatic playback is blocked.
       const ready = () => { btn.classList.add('ready'); sync(); };
+      btn.classList.add('ready');
       audio.addEventListener('loadedmetadata', ready);
       audio.addEventListener('canplay', ready);
       audio.addEventListener('error', () => btn.classList.remove('ready'));
       audio.addEventListener('play', sync);
       audio.addEventListener('pause', sync);
       btn.addEventListener('click', () => {
-        if (audio.paused) { wantPlaying = true; audio.volume = .6; audio.play().catch(() => {}); }
+        if (audio.paused) { play(); }
         else { wantPlaying = false; audio.pause(); }
         sync();
       });
