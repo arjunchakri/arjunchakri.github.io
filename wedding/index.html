@@ -1755,6 +1755,10 @@
       en.shareMsg = 'You are warmly invited to the wedding of Vaishnavi & Arjun — 24–25 Feb 2027, Ongole. Reception: 28 Feb, Yellareddy.';
       te.shareMsg = 'వైష్ణవి & అర్జున్ వివాహ శుభకార్యానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము — 24–25 ఫిబ్రవరి 2027, ఒంగోలు. విందు: 28 ఫిబ్రవరి, ఎల్లారెడ్డి.';
       document.body.classList.add('bride-side');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (en[key]) el.textContent = en[key];
+      });
       document.title = 'Vaishnavi & Arjun | Wedding Invitation';
       const ogTitle = document.querySelector('meta[property="og:title"]');
       if (ogTitle) ogTitle.content = 'Vaishnavi & Arjun | Wedding Invitation';
@@ -1773,7 +1777,7 @@
       setTimeout(() => {
         currentLang = lang;
         try { localStorage.setItem('wedding-lang', lang); } catch (e) {}
-        document.body.className = `lang-${lang} min-h-screen antialiased selection:bg-temple-gold selection:text-temple-deep`;
+        document.body.className = `lang-${lang} min-h-screen antialiased selection:bg-temple-gold selection:text-temple-deep` + (INVITATION_SIDE === 'bride' ? ' bride-side' : '');
         document.documentElement.lang = lang;
 
         const btnEn = document.getElementById('btnEn');
