@@ -1771,6 +1771,13 @@
       document.querySelectorAll('[data-i18n="titleTe"]').forEach(el => { el.textContent = 'వైష్ణవి & అర్జున్'; });
       const heroNames = document.querySelector('.hero-names');
       if (heroNames) heroNames.setAttribute('aria-label', 'Vaishnavi and Arjun');
+      // Reverse the couple monogram on every visible bride-side surface.
+      document.querySelectorAll('body *').forEach(el => {
+        if (el.children.length) return;
+        const label = el.textContent.trim();
+        if (label === 'A & V') el.textContent = 'V & A';
+        else if (label === 'A&V') el.textContent = 'V&A';
+      });
       const ogTitle = document.querySelector('meta[property="og:title"]');
       if (ogTitle) ogTitle.content = 'Vaishnavi & Arjun | Wedding Invitation';
     }
