@@ -1409,19 +1409,14 @@
 
       <!-- Final blessing moment: swipe upward at the bottom to shower the couple with flowers. -->
       <section id="blessingMoment" class="mt-10 mb-4 text-center reveal">
-        <div class="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-temple-gold/55 bg-temple-deep shadow-2xl">
+        <div class="mx-auto max-w-xl overflow-hidden rounded-3xl border border-temple-gold/55 bg-temple-deep shadow-2xl">
           <img id="blessingPhoto" src="images/story-couple.jpg" alt="Arjun and Vaishnavi" loading="lazy" decoding="async"
                class="block w-full aspect-[4/3] object-cover object-center" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#18070b]/95 via-[#18070b]/25 to-transparent"></div>
-          <div class="absolute inset-x-0 bottom-0 px-5 pb-6 pt-16">
-            <p class="font-decorative gold-shimmer text-xl sm:text-2xl mb-2" data-i18n="blessingMessage">Bless us with Akshinthalu and your good wishes.</p>
-            <p class="text-temple-ivory/90 text-xs sm:text-sm mb-4" data-i18n="blessingHint">Scroll to the end to shower us with Akshinthalu</p>
-            <button id="blessingButton" type="button"
-                    class="inline-flex items-center gap-2 rounded-full border border-temple-lightgold/80 bg-black/35 px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wider text-temple-lightgold hover:bg-temple-gold/20 transition-colors">
-              <span aria-hidden="true">✿</span><span data-i18n="blessingButton">Send your blessings</span><span aria-hidden="true">✿</span>
-            </button>
-          </div>
         </div>
+        <button id="blessingButton" type="button"
+                class="mt-5 inline-flex items-center gap-2 rounded-full border border-temple-lightgold/80 bg-temple-deep/80 px-6 py-3 text-xs sm:text-sm font-semibold tracking-wider text-temple-lightgold shadow-lg hover:bg-temple-gold/20 transition-colors">
+          <span aria-hidden="true">✿</span><span data-i18n="blessingButton">Send Akshinthalu</span><span aria-hidden="true">✿</span>
+        </button>
       </section>
 
     </div>
@@ -2485,7 +2480,7 @@
         const colors = ['#F5E7B0', '#EBCB62', '#FFF3CF', '#E7D18A', '#F8EBC8'];
         const n = reducedHeartMotion ? 28 : Math.min(240, amount);
         for (let i = 0; i < n; i++) {
-          add({ type: 'akshata', bounds, x: rnd(bounds.left + 3, bounds.right - 3), y: rnd(bounds.top - bounds.height * .8, bounds.top - 3),
+          add({ type: 'akshata', bounds, x: rnd(bounds.left + 3, bounds.right - 3), y: rnd(bounds.top + 1, bounds.top + Math.min(12, bounds.height * .04)),
             vx: rnd(-18, 18), vy: rnd(75, 175), drag: .12, buoy: -18,
             sway: rnd(5, 15), sf: rnd(1.5, 3.4), phase: rnd(0, 6.3),
             size: rnd(2.1, 4.1), rot: rnd(-Math.PI, Math.PI), color: pick(colors),
@@ -2520,8 +2515,6 @@
       lastBlessingAt = now;
 
       LoveFx.akshata(220);
-      const hint = document.querySelector('[data-i18n="blessingHint"]');
-      if (hint) hint.textContent = currentLang === 'en' ? 'Your Akshinthalu and blessings mean the world to us ♥' : 'మీ అక్షింతలు, ఆశీస్సులు మాకు ఎంతో విలువైనవి ♥';
     }
 
     // Listen across the page: once the visitor is at the very bottom,
