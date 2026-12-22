@@ -1361,7 +1361,7 @@
           <h3 class="heading-font gold-shimmer text-sm sm:text-base font-semibold uppercase tracking-widest mb-2 i18n-fade" data-i18n="invitedByTitle">
             Invited by
           </h3>
-          <p class="text-temple-ivory text-sm sm:text-base font-semibold i18n-fade" data-i18n="invitedByName">
+          <p class="text-temple-ivory text-sm sm:text-base font-semibold whitespace-pre-line leading-relaxed i18n-fade" data-i18n="invitedByName">
             Nunugonda Anasuya Anjaneyulu (Rtd Teacher)
           </p>
         </div>
@@ -1740,6 +1740,26 @@
       }
     };
 
+    // One shared invitation template; ?side=bride switches the family perspective.
+    const INVITATION_SIDE = new URLSearchParams(location.search).get('side') === 'bride' ? 'bride' : 'groom';
+    if (INVITATION_SIDE === 'bride') {
+      const en = translations.en, te = translations.te;
+      const swap = (dict, a, b) => { const value = dict[a]; dict[a] = dict[b]; dict[b] = value; };
+      // Put the bride first in the hero and in the couple details panel.
+      [['heroGroom','heroBride'],['groomLabel','brideLabel'],['groomName','brideName'],['groomRole','brideRole'],['groomParents','brideParents']].forEach(([a,b]) => swap(en,a,b));
+      [['heroGroom','heroBride'],['groomLabel','brideLabel'],['groomName','brideName'],['groomRole','brideRole'],['groomParents','brideParents']].forEach(([a,b]) => swap(te,a,b));
+      en.invitedByName = 'Muneswar Rao Family\\nDavu Kanakaratnam\\nBadiri Narayana Rao\\nAruna\\nBalakrishna and Anitha';
+      te.invitedByName = 'మునేశ్వర్ రావు కుటుంబం\\nదావు కనకరత్నం\\nబదిరి నారాయణరావు\\nఅరుణ\\nబాలకృష్ణ మరియు అనిత';
+      en.footerNote = 'With love, Vaishnavi & Arjun • arjunchakri.github.io/wedding';
+      te.footerNote = 'ప్రేమతో, వైష్ణవి & అర్జున్ • arjunchakri.github.io/wedding';
+      en.shareMsg = 'You are warmly invited to the wedding of Vaishnavi & Arjun — 24–25 Feb 2027, Ongole. Reception: 28 Feb, Yellareddy.';
+      te.shareMsg = 'వైష్ణవి & అర్జున్ వివాహ శుభకార్యానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము — 24–25 ఫిబ్రవరి 2027, ఒంగోలు. విందు: 28 ఫిబ్రవరి, ఎల్లారెడ్డి.';
+      document.body.classList.add('bride-side');
+      document.title = 'Vaishnavi & Arjun | Wedding Invitation';
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.content = 'Vaishnavi & Arjun | Wedding Invitation';
+    }
+
     let currentLang = 'en';
     let ambientActive = true;
     let currentLightboxIndex = 0;
@@ -2006,7 +2026,11 @@
 
     // 3b. Share / copy link (shares the current language via ?lang=te)
     function inviteUrl() {
-      return CONFIG.siteUrl + (currentLang === 'te' ? '?lang=te' : '');
+      const params = new URLSearchParams();
+      if (INVITATION_SIDE === 'bride') params.set('side', 'bride');
+      if (currentLang === 'te') params.set('lang', 'te');
+      const query = params.toString();
+      return CONFIG.siteUrl + (query ? '?' + query : '');
     }
 
     function shareWhatsApp() {
