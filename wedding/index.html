@@ -1407,6 +1407,23 @@
         </p>
       </footer>
 
+      <!-- Final blessing moment: swipe upward at the bottom to shower the couple with flowers. -->
+      <section id="blessingMoment" class="mt-10 mb-4 text-center reveal">
+        <div class="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-temple-gold/55 bg-temple-deep shadow-2xl">
+          <img src="images/story-couple.jpg" alt="Arjun and Vaishnavi" loading="lazy" decoding="async"
+               class="block w-full aspect-[4/3] object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#18070b]/95 via-[#18070b]/25 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 px-5 pb-6 pt-16">
+            <p class="font-decorative gold-shimmer text-xl sm:text-2xl mb-2" data-i18n="blessingMessage">May your blessings bloom around us, always.</p>
+            <p class="text-temple-ivory/90 text-xs sm:text-sm mb-4" data-i18n="blessingHint">Swipe up to shower us with flowers</p>
+            <button id="blessingButton" type="button" onclick="sendBlessings()"
+                    class="inline-flex items-center gap-2 rounded-full border border-temple-lightgold/80 bg-black/35 px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wider text-temple-lightgold hover:bg-temple-gold/20 transition-colors">
+              <span aria-hidden="true">✿</span><span data-i18n="blessingButton">Send your blessings</span><span aria-hidden="true">✿</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -1620,6 +1637,9 @@
         cover2: "• Smt. Nirmala Rani (W/o Late N.R.K. Prasad) (Mandamarri)",
         cover3: "• N. Bhudevi Srinivas (Ex: Vice M.P.P, Ex Councillor)",
         footerNote: "With love, Arjun & Vaishnavi • arjunchakri.github.io/wedding",
+        blessingMessage: "May your blessings bloom around us, always.",
+        blessingHint: "Swipe up to shower us with flowers",
+        blessingButton: "Send your blessings",
         toastSaved: "Calendar invite downloaded!",
         muhurthamNote: "(i.e. the night following Wednesday, 24 Feb)",
         countdownDone: "The auspicious hour is here — your blessings mean the world to us.",
@@ -1710,6 +1730,9 @@
         cover2: "• శ్రీమతి నిర్మలారాణి (స్వర్గీయ ఎన్.ఆర్.కె. ప్రసాద్ గారి భార్య) (మందమర్రి)",
         cover3: "• యన్. భూదేవి శ్రీనివాస్ (Ex: Vice M.P.P, Ex Councillor)",
         footerNote: "ప్రేమతో, అర్జున్ & వైష్ణవి • arjunchakri.github.io/wedding",
+        blessingMessage: "మీ ఆశీస్సుల పూలవాన మా జీవితాల్లో ఎల్లప్పుడూ కురవాలి.",
+        blessingHint: "పూలవాన కురిపించడానికి పైకి స్వైప్ చేయండి",
+        blessingButton: "మీ ఆశీస్సులు అందించండి",
         toastSaved: "క్యాలెండర్ ఆహ్వానం డౌన్‌లోడ్ అయింది!",
         muhurthamNote: "(అనగా 24-02-2027 బుధవారం రాత్రి తరువాత)",
         countdownDone: "శుభ ముహూర్త సమయం ఆసన్నమైంది — మీ దీవెనలే మాకు మహాభాగ్యం.",
@@ -2407,6 +2430,17 @@
             ctx.strokeStyle = 'rgba(255,248,236,.7)'; ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(0, bh * .38); ctx.quadraticCurveTo(sway * 9, bh * .38 + p.string * .55, -sway * 5, bh * .38 + p.string); ctx.stroke();
             ctx.drawImage(p.spr, -bw / 2, -bh * .41, bw, bh); ctx.restore();
+          } else if (p.type === 'petal') {
+            const sway = Math.sin(p.t * p.sf + p.phase);
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot + sway * .55);
+            ctx.globalAlpha *= 0.92;
+            const grad = ctx.createLinearGradient(-p.size, -p.size, p.size, p.size);
+            grad.addColorStop(0, p.color); grad.addColorStop(1, p.edge);
+            ctx.fillStyle = grad; ctx.shadowColor = p.color; ctx.shadowBlur = 7;
+            ctx.beginPath(); ctx.moveTo(0, -p.size);
+            ctx.bezierCurveTo(p.size * 1.1, -p.size * .55, p.size * .9, p.size * .65, 0, p.size);
+            ctx.bezierCurveTo(-p.size * .9, p.size * .65, -p.size * 1.1, -p.size * .55, 0, -p.size);
+            ctx.fill(); ctx.restore();
           }
         }
         ctx.globalAlpha = 1;
@@ -2440,6 +2474,17 @@
             delay: i * .05, spr: balloonSprite(color) });
         }
       }
+      function petals(amount = 110) {
+        const colors = [['#F7B7C8','#FFF0F3'],['#F3D87C','#FFF1B8'],['#E98AA5','#FFD5E0'],['#FFF0D7','#FFFFFF'],['#D9A2B8','#F8D9E4']];
+        const n = reducedHeartMotion ? 18 : Math.min(180, amount);
+        for (let i = 0; i < n; i++) {
+          const pair = pick(colors);
+          add({ type: 'petal', x: rnd(0, W), y: rnd(-H * .25, -12), vx: rnd(-55, 55), vy: rnd(-35, 45),
+            drag: .22, buoy: -190, sway: rnd(12, 34), sf: rnd(1.4, 3.2), phase: rnd(0, 6.3),
+            size: rnd(5, 11), rot: rnd(-Math.PI, Math.PI), color: pair[0], edge: pair[1],
+            t: 0, life: rnd(3.8, 6.2), fadeAt: .82, delay: rnd(0, 1.4) });
+        }
+      }
       function grand(x, y) {
         if (reducedHeartMotion) return;
         add({ type: 'heart', x, y, vx: 0, vy: -30, drag: 1, buoy: 40, sway: 0, sf: 1, phase: 0, size: 110, rot: 0, pop: .5, t: 0, life: 1.5, fadeAt: .55, delay: 0, beat: true, spr: heartSprite('#F4637F') });
@@ -2454,11 +2499,41 @@
           hearts(x, y, Math.min(26, count + bonus), strength, soft);
           return soft ? 0 : combo;
         },
-        balloons, grand, combo: () => combo
+        balloons, petals, grand, combo: () => combo
       };
     })();
     function burstHearts(x, y, count = 6, strength = 1, soft = false) { return LoveFx.burst(x, y, count, strength, soft); }
     function burstBalloons(x, y, amount = 9) { LoveFx.balloons(x, y, amount); }
+    let blessingTriggered = false;
+    function sendBlessings() {
+      if (blessingTriggered) return;
+      blessingTriggered = true;
+      LoveFx.petals(150);
+      burstHearts(innerWidth / 2, innerHeight * .72, 24, 1.15);
+      burstBalloons(innerWidth / 2, innerHeight * .78, 12);
+      const hint = document.querySelector('[data-i18n="blessingHint"]');
+      if (hint) hint.textContent = currentLang === 'en' ? 'Thank you for your blessings ♥' : 'మీ ఆశీస్సులకు ధన్యవాదాలు ♥';
+      const button = document.getElementById('blessingButton');
+      if (button) button.disabled = true;
+    }
+    (function initBlessingSwipe() {
+      const section = document.getElementById('blessingMoment');
+      if (!section) return;
+      let startY = null;
+      let startX = null;
+      section.addEventListener('touchstart', e => {
+        startY = e.changedTouches[0].clientY;
+        startX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      section.addEventListener('touchend', e => {
+        if (startY === null) return;
+        const dy = e.changedTouches[0].clientY - startY;
+        const dx = Math.abs(e.changedTouches[0].clientX - startX);
+        startY = null; startX = null;
+        const atPageEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atPageEnd && dy < -45 && dx < 90) sendBlessings();
+      }, { passive: true });
+    })();
 
     // Pointer events cover finger taps, stylus and mouse clicks without double-firing.
     // Ignore secondary mouse buttons, but let the envelope and the invitation both react.
