@@ -1760,6 +1760,8 @@
         if (en[key]) el.textContent = en[key];
       });
       document.title = 'Vaishnavi & Arjun | Wedding Invitation';
+      const heroNames = document.querySelector('.hero-names');
+      if (heroNames) heroNames.setAttribute('aria-label', 'Vaishnavi and Arjun');
       const ogTitle = document.querySelector('meta[property="og:title"]');
       if (ogTitle) ogTitle.content = 'Vaishnavi & Arjun | Wedding Invitation';
     }
