@@ -441,7 +441,7 @@
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar-float { animation: avatarBob 5s ease-in-out infinite; }
     @keyframes avatarBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .heart-pop { position: fixed; z-index: 70; pointer-events: none; color: #E0A899; animation: heartUp 1.2s ease-out forwards; }
+    .heart-pop { position: fixed; z-index: 120; pointer-events: none; color: #F0A6B4; font-size:var(--heart-size,18px); filter:drop-shadow(0 2px 5px rgba(0,0,0,.3)); animation: heartUp 1.15s ease-out forwards; will-change:transform,opacity; }
     @keyframes heartUp {
       0% { opacity: 0; transform: translate(0, 0) scale(.4); }
       15% { opacity: 1; }
@@ -2179,29 +2179,51 @@
       else start();
     }
 
-    // Hearts that float up when an avatar (or the 24th) is tapped
-    let lastPointer = { x: innerWidth / 2, y: innerHeight / 2 };
-    addEventListener('pointerdown', e => { lastPointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
-    function burstHearts(x, y) {
-      for (let i = 0; i < 8; i++) {
+    // A little love follows every touch and every scroll gesture.
+    let lastPointer = { x: innerWidth / 2, y: innerHeight * .58 };
+    let lastScrollHeartAt = 0;
+    let scrollHeartQueued = false;
+    const reducedHeartMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function burstHearts(x, y, count = 6, strength = 1) {
+      if (document.body.classList.contains('locked')) return;
+      const total = reducedHeartMotion ? Math.min(2, count) : count;
+      for (let i = 0; i < total; i++) {
         const h = document.createElement('span');
         h.className = 'heart-pop';
-        h.style.left = (x - 9 + (Math.random() * 24 - 12)) + 'px';
-        h.style.top = (y - 9) + 'px';
-        h.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+        h.setAttribute('aria-hidden', 'true');
+        h.style.left = (x - 9 + (Math.random() * 30 - 15)) + 'px';
+        h.style.top = (y - 9 + (Math.random() * 18 - 9)) + 'px';
+        h.style.setProperty('--dx', ((Math.random() * 120 - 60) * strength) + 'px');
         h.style.setProperty('--rot', (Math.random() * 50 - 25) + 'deg');
-        h.style.animationDelay = (i * 60) + 'ms';
-        h.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        h.style.setProperty('--heart-size', (12 + Math.random() * 13) + 'px');
+        h.style.animationDelay = (i * (reducedHeartMotion ? 35 : 48)) + 'ms';
+        h.innerHTML = '<svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
         document.body.appendChild(h);
-        setTimeout(() => h.remove(), 1400 + i * 60);
+        setTimeout(() => h.remove(), reducedHeartMotion ? 850 : 1450);
       }
     }
-    document.addEventListener('click', (e) => {
-      const av = e.target.closest('.avatar');
-      if (!av) return;
-      const r = av.getBoundingClientRect();
-      burstHearts(r.left + r.width / 2, r.top + r.height * 0.3);
-    });
+
+    // Pointer events cover finger taps, stylus and mouse clicks without double-firing.
+    addEventListener('pointerdown', e => {
+      lastPointer = { x: e.clientX, y: e.clientY };
+      if (e.isPrimary) burstHearts(e.clientX, e.clientY, 6);
+    }, { passive: true });
+
+    // Scroll produces a gentle trail rather than a burst on every scroll event.
+    addEventListener('scroll', () => {
+      if (document.body.classList.contains('locked') || scrollHeartQueued) return;
+      scrollHeartQueued = true;
+      requestAnimationFrame(() => {
+        scrollHeartQueued = false;
+        const now = performance.now();
+        if (now - lastScrollHeartAt < 230) return;
+        lastScrollHeartAt = now;
+        const x = Math.max(22, Math.min(innerWidth - 22, lastPointer.x + (Math.random() * 100 - 50)));
+        const y = Math.max(70, Math.min(innerHeight - 80, lastPointer.y || innerHeight * .58));
+        burstHearts(x, y, 3, .7);
+      });
+    }, { passive: true });
 
     // The train couple travels from Nizamabad to Ongole as you scroll
     function initJourney() {
