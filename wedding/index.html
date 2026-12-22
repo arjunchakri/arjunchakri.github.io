@@ -1748,8 +1748,8 @@
       // Put the bride first in the hero and in the couple details panel.
       [['heroGroom','heroBride'],['groomLabel','brideLabel'],['groomName','brideName'],['groomRole','brideRole'],['groomParents','brideParents']].forEach(([a,b]) => swap(en,a,b));
       [['heroGroom','heroBride'],['groomLabel','brideLabel'],['groomName','brideName'],['groomRole','brideRole'],['groomParents','brideParents']].forEach(([a,b]) => swap(te,a,b));
-      en.invitedByName = 'Muneswar Rao Family\\nDavu Kanakaratnam\\nBadiri Narayana Rao\\nAruna\\nBalakrishna and Anitha';
-      te.invitedByName = 'మునేశ్వర్ రావు కుటుంబం\\nదావు కనకరత్నం\\nబదిరి నారాయణరావు\\nఅరుణ\\nబాలకృష్ణ మరియు అనిత';
+      en.invitedByName = 'Muneswar Rao Family\nDavu Kanakaratnam\nBadiri Narayana Rao\nAruna\nBalakrishna and Anitha';
+      te.invitedByName = 'మునేశ్వర్ రావు కుటుంబం\nదావు కనకరత్నం\nబదిరి నారాయణరావు\nఅరుణ\nబాలకృష్ణ మరియు అనిత';
       en.footerNote = 'With love, Vaishnavi & Arjun • arjunchakri.github.io/wedding';
       te.footerNote = 'ప్రేమతో, వైష్ణవి & అర్జున్ • arjunchakri.github.io/wedding';
       en.shareMsg = 'You are warmly invited to the wedding of Vaishnavi & Arjun — 24–25 Feb 2027, Ongole. Reception: 28 Feb, Yellareddy.';
@@ -1759,6 +1759,11 @@
         const key = el.getAttribute('data-i18n');
         if (en[key]) el.textContent = en[key];
       });
+      // These sections contain groom-family-specific names and are omitted here.
+      const coverHeading = document.querySelector('[data-i18n="coverPageTitle"]');
+      if (coverHeading) coverHeading.closest('section').classList.add('hidden');
+      const blessingsHeading = document.querySelector('[data-i18n="blessingsTitle"]');
+      if (blessingsHeading) blessingsHeading.closest('section').classList.add('hidden');
       document.title = 'Vaishnavi & Arjun | Wedding Invitation';
       const heroNames = document.querySelector('.hero-names');
       if (heroNames) heroNames.setAttribute('aria-label', 'Vaishnavi and Arjun');
