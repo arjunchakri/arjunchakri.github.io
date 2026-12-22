@@ -441,24 +441,36 @@
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar-float { animation: avatarBob 5s ease-in-out infinite; }
     @keyframes avatarBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .heart-pop { position: fixed; z-index: 120; pointer-events: none; color: #F0A6B4; font-size:var(--heart-size,18px); filter:drop-shadow(0 2px 5px rgba(0,0,0,.3)); animation: heartUp 1.15s ease-out forwards; will-change:transform,opacity; }
-    .balloon-burst { position:fixed; z-index:121; left:var(--x); top:var(--y); width:var(--w); height:calc(var(--w) * 1.24); border-radius:52% 52% 48% 48%; pointer-events:none; opacity:0; transform:translate(-50%,-50%) scale(.25); box-shadow:inset -7px -8px 12px rgba(0,0,0,.13),inset 5px 5px 10px rgba(255,255,255,.42),0 5px 14px rgba(0,0,0,.16); animation:balloonFly 1.9s cubic-bezier(.18,.72,.25,1) forwards; }
-    .balloon-burst::before { content:""; position:absolute; width:18%; height:18%; border-radius:50%; background:inherit; left:41%; bottom:-7%; clip-path:polygon(50% 100%,0 0,100% 0); }
-    .balloon-burst::after { content:""; position:absolute; left:50%; top:100%; width:1px; height:var(--string); background:rgba(255,248,236,.72); transform:rotate(var(--tilt)); transform-origin:top; }
-    @keyframes balloonFly { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)} 12%{opacity:1} 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - var(--rise))) scale(1) rotate(var(--spin))} }
     .scroll-float { animation:scrollFloat 6s ease-in-out infinite; }
     @keyframes scrollFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
     .reveal.visible { animation:revealGlow .8s ease both; }
     @keyframes revealGlow { from{filter:brightness(.88)} to{filter:brightness(1)} }
-    @media (prefers-reduced-motion:reduce) { .balloon-burst,.heart-pop,.scroll-float { animation-duration:.01ms !important; } }
-    @keyframes heartUp {
-      0% { opacity: 0; transform: translate(0, 0) scale(.4); }
-      15% { opacity: 1; }
-      100% { opacity: 0; transform: translate(var(--dx), -130px) scale(1.3) rotate(var(--rot)); }
-    }
+    @media (prefers-reduced-motion:reduce) { .scroll-float { animation-duration:.01ms !important; } }
     .journey-train.moving img { animation: trainRock .45s ease-in-out infinite alternate; }
     @keyframes trainRock { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 
+
+    /* Image loading: shimmer skeleton + gold spinner, then a soft fade-in */
+    @keyframes skelShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    @keyframes skelSpin { to { transform: rotate(360deg); } }
+    @keyframes imgFade { from { opacity: 0; } to { opacity: 1; } }
+    .skel, .skel-bg {
+      background: linear-gradient(100deg, #3a0711 30%, rgba(212,175,55,.22) 50%, #3a0711 70%) 0 0 / 200% 100%;
+      animation: skelShimmer 1.6s linear infinite;
+    }
+    .skel { position: relative; }
+    .skel::after {
+      content: ''; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+      border: 2px solid rgba(243,216,124,.25); border-top-color: #F3D87C; animation: skelSpin .9s linear infinite; pointer-events: none;
+    }
+    .skel.ready::after { display: none; }
+    .skel.ready { animation: none; }
+    .fade-img:not(.loaded) { opacity: 0; }
+    .fade-img.loaded { animation: imgFade .7s ease both; }
+    .gallery-item.skel > div { opacity: 0; }
+    .gallery-item > div { transition: opacity .5s ease .2s; }
+    .lb-stage.is-loading { min-width: min(78vw, 640px); min-height: 36vh; border-radius: .75rem; }
+    @media (prefers-reduced-motion: reduce) { .skel, .skel-bg, .skel::after { animation-duration: 3s; } .fade-img.loaded { animation-duration: .01ms; } }
     .lb-stage { max-height: 68vh; max-width: 100%; width: fit-content; cursor: zoom-in; }
     .lb-stage img { max-height: 68vh; max-width: 100%; width: auto; height: auto; object-fit: contain; transition: transform .35s var(--ease-silk), opacity .3s ease; transform-origin: var(--ox, 50%) var(--oy, 50%); }
     .lb-stage.zoomed { cursor: zoom-out; }
@@ -769,7 +781,7 @@
     }
 
   </style>
-  <noscript><style>#cover { display: none; } body.locked { overflow: auto; }</style></noscript>
+  <noscript><style>#cover { display: none; } body.locked { overflow: auto; } .fade-img:not(.loaded) { opacity: 1; } .skel::after { display: none; }</style></noscript>
 </head>
 <body class="lang-en locked min-h-screen antialiased selection:bg-temple-gold selection:text-temple-deep">
 
@@ -1234,10 +1246,10 @@
         <!-- Google Photos album preview (thumbnails are self-hosted copies) -->
         <a href="https://photos.app.goo.gl/7wUbvxH2PQKCxaFW8" target="_blank" rel="noopener noreferrer"
            class="group mt-5 block overflow-hidden rounded-2xl border border-temple-gold/60 bg-temple-deep/70 text-left shadow-xl hover:border-temple-lightgold transition-colors">
-          <div class="relative grid grid-cols-3 grid-rows-2 gap-0.5 h-48 sm:h-60 lg:h-72 bg-temple-deep">
-            <img src="images/album-1.jpg" alt="" loading="lazy" decoding="async" class="col-span-2 row-span-2 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <img src="images/album-2.jpg" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
-            <img src="images/album-3.jpg" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+          <div id="albumMosaic" class="skel-bg relative grid grid-cols-3 grid-rows-2 gap-0.5 h-48 sm:h-60 lg:h-72 bg-temple-deep">
+            <img src="images/album-1.jpg" alt="" loading="lazy" decoding="async" class="fade-img col-span-2 row-span-2 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <img src="images/album-2.jpg" alt="" loading="lazy" decoding="async" class="fade-img w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+            <img src="images/album-3.jpg" alt="" loading="lazy" decoding="async" class="fade-img w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
             <span class="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[10px] sm:text-xs font-semibold tracking-wider text-temple-ivory">
               <svg class="w-3.5 h-3.5 text-temple-lightgold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5.5-5.5L7 19"/></svg>
               Google Photos
@@ -1390,76 +1402,91 @@
     const GALLERY_IMAGES = [
       {
         src: "images/story-couple.jpg",
+        ar: "1300 / 865",
         titleEn: "Arjun & Vaishnavi",
         titleTe: "అర్జున్ & వైష్ణవి"
       },
       {
         src: "images/engage-4771.jpg",
+        ar: "1280 / 851",
         titleEn: "The ring ceremony",
         titleTe: "ఉంగరాల వేడుక"
       },
       {
         src: "images/engage-4778.jpg",
+        ar: "1280 / 851",
         titleEn: "Exchanging rings",
         titleTe: "ఉంగరాలు మార్చుకుంటూ"
       },
       {
         src: "images/engage-4781.jpg",
+        ar: "1280 / 851",
         titleEn: "With family",
         titleTe: "కుటుంబంతో"
       },
       {
         src: "images/engage-4794.jpg",
+        ar: "1280 / 851",
         titleEn: "With the elders",
         titleTe: "పెద్దల ఆశీస్సులతో"
       },
       {
         src: "images/engage-4806.jpg",
+        ar: "1280 / 851",
         titleEn: "With family",
         titleTe: "కుటుంబంతో"
       },
       {
         src: "images/engage-4891.jpg",
+        ar: "1280 / 851",
         titleEn: "A sweet moment",
         titleTe: "మధురమైన క్షణం"
       },
       {
         src: "images/engage-4900.jpg",
+        ar: "1280 / 851",
         titleEn: "Blessings & celebration",
         titleTe: "ఆశీస్సులు & సంబరాలు"
       },
       {
         src: "images/engage-4996.jpg",
+        ar: "1280 / 851",
         titleEn: "Family & friends",
         titleTe: "బంధుమిత్రులతో"
       },
       {
         src: "images/engage-5004.jpg",
+        ar: "1280 / 851",
         titleEn: "Family & friends",
         titleTe: "బంధుమిత్రులతో"
       },
       {
         src: "images/engage-5011.jpg",
+        ar: "1280 / 851",
         titleEn: "Family & friends",
         titleTe: "బంధుమిత్రులతో"
       },
       {
         src: "images/story-train.jpg",
+        ar: "671 / 1000",
         titleEn: "Nizamabad Express to Ongole",
         titleTe: "నిజామాబాద్ ఎక్స్‌ప్రెస్ నుండి ఒంగోలు"
       },
       {
         src: "images/story-invite.jpg",
+        ar: "666 / 1000",
         titleEn: "Engagement Ceremony — 26 Nov 2026",
         titleTe: "నిశ్చితార్థ వేడుక — 26-11-2026"
       },
       {
         src: "images/story-collage.jpg",
+        ar: "1000 / 671",
         titleEn: "Together Forever",
         titleTe: "కలకాలం కలిసి"
       },
       {
         src: "images/story-frame.jpg",
+        ar: "1000 / 1000",
         titleEn: "Our Moments",
         titleTe: "మా మధుర క్షణాలు"
       }
@@ -2030,15 +2057,20 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.setAttribute('aria-label', title);
-        card.className = 'gallery-item group relative shrink-0 snap-start h-72 sm:h-96 lg:h-[30rem] rounded-2xl overflow-hidden border border-temple-gold/45 bg-temple-deep';
+        card.className = 'gallery-item skel group relative shrink-0 snap-start h-72 sm:h-96 lg:h-[30rem] rounded-2xl overflow-hidden border border-temple-gold/45 bg-temple-deep';
+        if (item.ar) card.style.aspectRatio = item.ar;
         card.onclick = () => openLightbox(index);
 
         const img = document.createElement('img');
-        img.src = item.src;
         img.alt = title;
         img.loading = 'lazy';
         img.decoding = 'async';
-        img.className = 'h-full w-auto max-w-none object-cover transition-transform duration-500 group-hover:scale-105';
+        img.className = 'fade-img h-full ' + (item.ar ? 'w-full' : 'w-auto max-w-none') + ' object-cover transition-transform duration-500 group-hover:scale-105';
+        const reveal = () => { img.classList.add('loaded'); card.classList.add('ready'); setTimeout(() => card.classList.remove('skel', 'ready'), 800); };
+        img.onload = reveal;
+        img.onerror = () => { card.classList.add('ready'); };
+        img.src = item.src;
+        if (img.complete && img.naturalWidth) reveal();
 
         const caption = document.createElement('div');
         caption.className = 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2.5 text-left';
@@ -2095,7 +2127,10 @@
       const img = document.createElement('img');
       img.alt = title;
       img.className = 'lb-loading';
-      img.onload = () => img.classList.remove('lb-loading');
+      content.classList.add('is-loading', 'skel');
+      const done = () => { img.classList.remove('lb-loading'); img.style.animation = 'imgFade .5s ease both'; content.classList.remove('is-loading', 'skel', 'ready'); };
+      img.onload = done;
+      img.onerror = () => content.classList.add('ready');
       img.src = item.src;
       content.appendChild(img);
       document.getElementById('lightboxCaption').textContent = title;
@@ -2106,11 +2141,13 @@
         availableImages.forEach((it, i) => {
           const t = document.createElement('button');
           t.type = 'button';
-          t.className = 'lb-thumb';
+          t.className = 'lb-thumb skel-bg';
           t.setAttribute('aria-label', lightboxTitle(it));
           t.onclick = (e) => { e.stopPropagation(); openLightbox(i); };
           const ti = document.createElement('img');
-          ti.src = it.src; ti.alt = ''; ti.loading = 'lazy'; ti.decoding = 'async';
+          ti.alt = ''; ti.loading = 'lazy'; ti.decoding = 'async'; ti.className = 'fade-img';
+          ti.onload = () => { ti.classList.add('loaded'); t.classList.remove('skel-bg'); };
+          ti.src = it.src;
           t.appendChild(ti);
           thumbs.appendChild(t);
         });
@@ -2243,54 +2280,149 @@
     let scrollHeartQueued = false;
     const reducedHeartMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let touchLoveLevel = 0;
-    const balloonPalette = ['#E7A2B2','#D4AF37','#E9C7A0','#B8C9A8','#D98C8C'];
-    function burstHearts(x, y, count = 6, strength = 1) {
-      touchLoveLevel = Math.min(12, touchLoveLevel + 1);
-      const total = reducedHeartMotion ? Math.min(2, count) : Math.min(30, count + touchLoveLevel * 2);
-      for (let i = 0; i < total; i++) {
-        const h = document.createElement('span');
-        h.className = 'heart-pop';
-        h.setAttribute('aria-hidden', 'true');
-        h.style.left = (x - 9 + (Math.random() * 42 - 21)) + 'px';
-        h.style.top = (y - 9 + (Math.random() * 24 - 12)) + 'px';
-        h.style.setProperty('--dx', ((Math.random() * 180 - 90) * strength) + 'px');
-        h.style.setProperty('--rot', (Math.random() * 70 - 35) + 'deg');
-        h.style.setProperty('--heart-size', (16 + touchLoveLevel * 1.7 + Math.random() * 15) + 'px');
-        h.style.animationDelay = (i * (reducedHeartMotion ? 25 : 30)) + 'ms';
-        h.innerHTML = '<svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-        document.body.appendChild(h);
-        setTimeout(() => h.remove(), reducedHeartMotion ? 500 : 1600);
+    // ------------------------------------------------------------------
+    // LOVE FX: one canvas, sprite-based hearts / sparkles / balloons with simple physics.
+    // Tap = hearts + ripple; rapid taps build a combo (balloons, then a grand heart).
+    // ------------------------------------------------------------------
+    const LoveFx = (() => {
+      const cv = document.createElement('canvas');
+      cv.setAttribute('aria-hidden', 'true');
+      cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:125;pointer-events:none';
+      document.body.appendChild(cv);
+      const ctx = cv.getContext('2d');
+      let dpr = 1, W = 0, H = 0, raf = 0, last = 0, combo = 0, lastBurst = 0;
+      const ps = [];
+      const MAX = 240;
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const easeOutBack = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+      const resize = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
+      resize(); addEventListener('resize', resize);
+
+      const HEART = new Path2D('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+      const HEART_COLORS = ['#FF8FA8', '#F4637F', '#E23D66', '#F9C6D0', '#F3D87C', '#FFB48A'];
+      const BALLOON_COLORS = ['#E8899F', '#D4AF37', '#F2C9A0', '#8FC3A0', '#C9506B', '#F3D87C'];
+      const cache = {};
+      const sprite = (key, w, h, draw) => cache[key] || (cache[key] = (() => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; })());
+      const shade = (hex, amt) => { const n = parseInt(hex.slice(1), 16); const f = v => Math.max(0, Math.min(255, v + amt)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+
+      const heartSprite = color => sprite('h' + color, 96, 96, (g) => {
+        g.shadowColor = color; g.shadowBlur = 14;
+        g.translate(12, 12); g.scale(3, 3);
+        const grad = g.createLinearGradient(4, 3, 20, 21);
+        grad.addColorStop(0, shade(color, 55)); grad.addColorStop(.55, color); grad.addColorStop(1, shade(color, -45));
+        g.fillStyle = grad; g.fill(HEART);
+        g.shadowBlur = 0; g.fillStyle = 'rgba(255,255,255,.55)';
+        g.beginPath(); g.ellipse(7.2, 7.2, 2.1, 1.2, -.7, 0, 7); g.fill();
+      });
+      const balloonSprite = color => sprite('b' + color, 80, 112, (g) => {
+        const grad = g.createRadialGradient(30, 30, 4, 40, 46, 40);
+        grad.addColorStop(0, shade(color, 70)); grad.addColorStop(.45, color); grad.addColorStop(1, shade(color, -60));
+        g.fillStyle = grad; g.beginPath(); g.ellipse(40, 46, 28, 36, 0, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(40, 82); g.lineTo(34, 92); g.lineTo(46, 92); g.closePath(); g.fillStyle = shade(color, -40); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.42)'; g.beginPath(); g.ellipse(29, 30, 6, 11, .5, 0, 7); g.fill();
+      });
+      const starSprite = sprite('star', 40, 40, (g) => {
+        g.shadowColor = '#FFE9A0'; g.shadowBlur = 8; g.fillStyle = '#FFF4C4';
+        g.beginPath(); g.moveTo(20, 2); g.quadraticCurveTo(21.5, 18.5, 38, 20); g.quadraticCurveTo(21.5, 21.5, 20, 38); g.quadraticCurveTo(18.5, 21.5, 2, 20); g.quadraticCurveTo(18.5, 18.5, 20, 2); g.fill();
+      });
+
+      const add = p => { if (ps.length >= MAX) ps.shift(); ps.push(p); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+
+      function frame(now) {
+        const dt = Math.min(.05, (now - last) / 1000); last = now;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        for (let i = ps.length - 1; i >= 0; i--) {
+          const p = ps[i];
+          if (p.delay > 0) { p.delay -= dt; continue; }
+          p.t += dt; const k = p.t / p.life;
+          if (k >= 1) { ps.splice(i, 1); continue; }
+          const alpha = k < .1 ? k / .1 : k > p.fadeAt ? (1 - k) / (1 - p.fadeAt) : 1;
+          if (p.type === 'ring') {
+            ctx.globalAlpha = (1 - k) * .75; ctx.strokeStyle = p.color; ctx.lineWidth = 2.2 * (1 - k) + .6;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (1 - Math.pow(1 - k, 3)) + 6, 0, 7); ctx.stroke();
+            continue;
+          }
+          const d = Math.exp(-p.drag * dt); p.vx *= d; p.vy *= d; p.vy -= p.buoy * dt;
+          p.x += (p.vx + Math.sin(p.t * p.sf + p.phase) * p.sway) * dt; p.y += p.vy * dt;
+          ctx.globalAlpha = Math.max(0, alpha);
+          if (p.type === 'heart') {
+            const sc = p.size * easeOutBack(Math.min(1, p.t / p.pop)) * (k > .7 ? 1 - (k - .7) * .8 : 1) * (p.beat ? 1 + Math.sin(p.t * 9) * .05 : 1);
+            const ds = sc * 96 / 72;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot + Math.sin(p.t * 3 + p.phase) * .28);
+            ctx.drawImage(p.spr, -ds / 2, -ds / 2, ds, ds); ctx.restore();
+          } else if (p.type === 'star') {
+            const sc = p.size * (.5 + .5 * Math.sin(Math.min(1, k) * Math.PI));
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.t * 3);
+            ctx.drawImage(starSprite, -sc / 2, -sc / 2, sc, sc); ctx.restore();
+          } else if (p.type === 'balloon') {
+            const sc = easeOutBack(Math.min(1, p.t / .4)), bw = p.size * sc, bh = bw * 1.4;
+            const sway = Math.sin(p.t * p.sf + p.phase), tilt = Math.cos(p.t * p.sf + p.phase) * .12;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(tilt);
+            ctx.strokeStyle = 'rgba(255,248,236,.7)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(0, bh * .38); ctx.quadraticCurveTo(sway * 9, bh * .38 + p.string * .55, -sway * 5, bh * .38 + p.string); ctx.stroke();
+            ctx.drawImage(p.spr, -bw / 2, -bh * .41, bw, bh); ctx.restore();
+          }
+        }
+        ctx.globalAlpha = 1;
+        raf = ps.length ? requestAnimationFrame(frame) : 0;
+        if (!raf) ctx.clearRect(0, 0, W, H);
       }
-    }
-    function burstBalloons(x, y, amount = 9) {
-      if (reducedHeartMotion) return;
-      for (let i = 0; i < amount; i++) {
-        const b = document.createElement('span');
-        b.className = 'balloon-burst';
-        b.setAttribute('aria-hidden','true');
-        b.style.setProperty('--x', (x + (Math.random()*70-35)) + 'px');
-        b.style.setProperty('--y', (y + (Math.random()*44-22)) + 'px');
-        b.style.setProperty('--w', (18 + Math.random()*17) + 'px');
-        b.style.setProperty('--dx', (Math.random()*240-120) + 'px');
-        b.style.setProperty('--rise', (180 + Math.random()*240) + 'px');
-        b.style.setProperty('--string', (35 + Math.random()*35) + 'px');
-        b.style.setProperty('--tilt', (Math.random()*24-12) + 'deg');
-        b.style.setProperty('--spin', (Math.random()*50-25) + 'deg');
-        b.style.background = balloonPalette[Math.floor(Math.random()*balloonPalette.length)];
-        b.style.animationDelay = (i*35) + 'ms';
-        document.body.appendChild(b);
-        setTimeout(()=>b.remove(), 2300);
+
+      function hearts(x, y, count, strength, soft) {
+        const calmMode = reducedHeartMotion;
+        const total = calmMode ? Math.min(2, count) : count;
+        for (let i = 0; i < total; i++) {
+          const a = -Math.PI / 2 + rnd(-1.15, 1.15), sp = (soft ? rnd(40, 120) : rnd(160, 420)) * strength * (calmMode ? .25 : 1);
+          const color = pick(HEART_COLORS);
+          add({ type: 'heart', x: x + rnd(-10, 10), y: y + rnd(-6, 6), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, drag: 2.4, buoy: calmMode ? 0 : rnd(170, 260),
+            sway: rnd(8, 26), sf: rnd(3, 6), phase: rnd(0, 6.3), size: soft ? rnd(11, 18) : rnd(15, 30), rot: rnd(-.5, .5), pop: .28, t: 0,
+            life: calmMode ? .6 : rnd(1.5, 2.3), fadeAt: .62, delay: i * .022, spr: heartSprite(color) });
+        }
+        if (!soft && !calmMode) {
+          for (let i = 0; i < 6; i++) { const a = rnd(0, 6.3), sp = rnd(80, 220);
+            add({ type: 'star', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, drag: 3.2, buoy: -30, sway: 0, sf: 1, phase: 0, size: rnd(9, 17), t: 0, life: rnd(.45, .8), fadeAt: .6, delay: 0 }); }
+          add({ type: 'ring', x, y, size: rnd(46, 64), color: pick(['#F3D87C', '#FF8FA8']), t: 0, life: .65, fadeAt: 1, delay: 0 });
+        }
       }
-    }
+      function balloons(x, y, amount) {
+        if (reducedHeartMotion) return;
+        const n = Math.min(24, amount);
+        for (let i = 0; i < n; i++) {
+          const color = pick(BALLOON_COLORS);
+          add({ type: 'balloon', x: x + rnd(-44, 44), y: y + rnd(-10, 22), vx: rnd(-40, 40), vy: rnd(-110, -60), drag: 1.1, buoy: rnd(55, 95),
+            sway: rnd(14, 30), sf: rnd(1.6, 2.8), phase: rnd(0, 6.3), size: rnd(26, 40), string: rnd(34, 60), t: 0, life: rnd(2.6, 3.8), fadeAt: .7,
+            delay: i * .05, spr: balloonSprite(color) });
+        }
+      }
+      function grand(x, y) {
+        if (reducedHeartMotion) return;
+        add({ type: 'heart', x, y, vx: 0, vy: -30, drag: 1, buoy: 40, sway: 0, sf: 1, phase: 0, size: 110, rot: 0, pop: .5, t: 0, life: 1.5, fadeAt: .55, delay: 0, beat: true, spr: heartSprite('#F4637F') });
+        for (let i = 0; i < 14; i++) { const a = rnd(0, 6.3), sp = rnd(120, 300);
+          add({ type: 'star', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, drag: 2.6, buoy: -20, sway: 0, sf: 1, phase: 0, size: rnd(10, 20), t: 0, life: rnd(.6, 1), fadeAt: .6, delay: .05 }); }
+      }
+      return {
+        burst(x, y, count = 6, strength = 1, soft = false) {
+          const now = performance.now();
+          if (!soft) { combo = now - lastBurst < 1100 ? Math.min(12, combo + 1) : 1; lastBurst = now; }
+          const bonus = soft ? 0 : Math.min(14, combo * 2);
+          hearts(x, y, Math.min(26, count + bonus), strength, soft);
+          return soft ? 0 : combo;
+        },
+        balloons, grand, combo: () => combo
+      };
+    })();
+    function burstHearts(x, y, count = 6, strength = 1, soft = false) { return LoveFx.burst(x, y, count, strength, soft); }
+    function burstBalloons(x, y, amount = 9) { LoveFx.balloons(x, y, amount); }
 
     // Pointer events cover finger taps, stylus and mouse clicks without double-firing.
     // Ignore secondary mouse buttons, but let the envelope and the invitation both react.
     addEventListener('pointerdown', e => {
       if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
       lastPointer = { x: e.clientX, y: e.clientY };
-      burstHearts(e.clientX, e.clientY, e.pointerType === 'touch' ? 8 : 6);
-      if (touchLoveLevel >= 2 || e.pointerType === 'touch') burstBalloons(e.clientX, e.clientY, Math.min(16, 6 + touchLoveLevel));
+      const c = burstHearts(e.clientX, e.clientY, e.pointerType === 'touch' ? 8 : 6);
+      if (c >= 3) burstBalloons(e.clientX, e.clientY, Math.min(10, 2 + c));
+      if (c === 7 || c === 12) LoveFx.grand(e.clientX, e.clientY);
     }, { passive: true });
 
     // Scroll produces a gentle trail rather than a burst on every scroll event.
@@ -2304,10 +2436,20 @@
         lastScrollHeartAt = now;
         const x = Math.max(22, Math.min(innerWidth - 22, lastPointer.x + (Math.random() * 100 - 50)));
         const y = Math.max(70, Math.min(innerHeight - 80, lastPointer.y || innerHeight * .58));
-        burstHearts(x, y, 3, .7);
+        burstHearts(x, y, 2, .6, true);
       });
     }, { passive: true });
 
+
+    // Fade static images in as they finish loading (Google Photos mosaic)
+    document.addEventListener('DOMContentLoaded', () => {
+      const mosaic = document.getElementById('albumMosaic');
+      if (!mosaic) return;
+      const imgs = [...mosaic.querySelectorAll('img.fade-img')];
+      let left = imgs.length;
+      const one = img => { img.classList.add('loaded'); if (--left <= 0) setTimeout(() => mosaic.classList.remove('skel-bg'), 800); };
+      imgs.forEach(img => (img.complete && img.naturalWidth) ? one(img) : (img.addEventListener('load', () => one(img), { once: true }), img.addEventListener('error', () => one(img), { once: true })));
+    });
     // The train couple travels from Nizamabad to Ongole as you scroll
     function initJourney() {
       const strip = document.getElementById('journey');
