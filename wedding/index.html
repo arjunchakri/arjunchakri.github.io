@@ -1756,7 +1756,8 @@
       });
       // These sections contain groom-family-specific names and are omitted here.
       const coverHeading = document.querySelector('[data-i18n="coverPageTitle"]');
-      if (coverHeading) coverHeading.closest('section').classList.add('hidden');
+      // Hide only the groom-family cover card; keep the shared Invited By block visible.
+      if (coverHeading) coverHeading.closest('div.bg-temple-deep\\/55')?.classList.add('hidden');
       const blessingsHeading = document.querySelector('[data-i18n="blessingsTitle"]');
       if (blessingsHeading) blessingsHeading.closest('section').classList.add('hidden');
       document.title = 'Vaishnavi & Arjun | Wedding Invitation';
