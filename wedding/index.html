@@ -587,6 +587,178 @@
     @media (prefers-reduced-motion: reduce) {
       #seal { animation: none; }
     }
+    
+    /* Cinematic velvet-and-paper invitation treatment */
+    #cover {
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(125,35,48,.42), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(12,2,5,.78), transparent 58%),
+        linear-gradient(135deg,#16050a 0%,#3a0913 42%,#21060d 100%);
+      isolation:isolate;
+    }
+    #cover::before {
+      content:""; position:absolute; inset:clamp(12px,2.5vw,30px); z-index:0;
+      border:1px solid rgba(224,185,105,.38); pointer-events:none;
+      box-shadow:inset 0 0 0 5px rgba(224,185,105,.035),0 0 45px rgba(0,0,0,.2);
+    }
+    #cover::after {
+      content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+      background:linear-gradient(112deg,transparent 20%,rgba(255,231,190,.045) 42%,transparent 56%);
+      background-size:220% 100%; animation:velvetSweep 9s ease-in-out infinite;
+    }
+    @keyframes velvetSweep { 0%,100%{background-position:120% 0} 50%{background-position:-20% 0} }
+    .cv-names { top:max(7vh,48px); bottom:auto; gap:.18rem; z-index:3; }
+    .cv-names .cv-extra:first-child { font-size:clamp(.9rem,2.5vw,1.2rem); letter-spacing:.12em; }
+    .cv-names .cv-extra:nth-child(2) { opacity:.68; font-size:.62rem; letter-spacing:.28em; }
+    .cv-names .cv-couple { font-size:clamp(2.5rem,8vw,4.2rem); text-shadow:0 5px 24px rgba(0,0,0,.72); }
+    .cv-envelope-shell {
+      position:absolute; z-index:1; width:min(82vw,520px); height:min(49vh,390px);
+      left:50%; bottom:max(9vh,56px); transform:translateX(-50%);
+      border-radius:5px 5px 12px 12px;
+      background:linear-gradient(145deg,#6c1426,#3e0914 55%,#26060e);
+      border:1px solid rgba(243,216,124,.65);
+      box-shadow:0 35px 75px rgba(0,0,0,.62),0 0 0 7px rgba(20,3,8,.45),0 0 0 8px rgba(212,175,55,.22);
+      overflow:visible;
+    }
+    .cv-letter {
+      position:absolute; left:7%; right:7%; top:5%; height:82%; z-index:0;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7rem;
+      padding:1rem; color:#5b1a20; text-align:center;
+      background:linear-gradient(145deg,#fff9ec,#ead9b8);
+      border:1px solid rgba(180,139,66,.8);
+      box-shadow:0 4px 20px rgba(0,0,0,.25);
+      animation:letterBreath 4s ease-in-out infinite;
+    }
+    .cv-letter-kicker { font:600 .52rem 'Cinzel',serif; letter-spacing:.2em; color:#946d36; }
+    .cv-letter-ornament { color:#b58a43; font-size:1rem; }
+    .cv-letter strong { font:700 clamp(1.2rem,4vw,1.8rem) 'Ramabhadra',sans-serif; color:#6d1b27; }
+    .cv-letter-rule { width:45%; height:1px; background:linear-gradient(90deg,transparent,#b58a43,transparent); }
+    .cv-letter small { font:500 .52rem 'Cinzel',serif; letter-spacing:.16em; color:#946d36; }
+    @keyframes letterBreath { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    .cv-envelope-pocket {
+      position:absolute; inset:35% 0 0; z-index:2;
+      clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+      background:linear-gradient(145deg,#651326 0%,#4a0a18 52%,#310711 100%);
+      border-radius:0 0 10px 10px;
+      filter:drop-shadow(0 -2px 1px rgba(243,216,124,.42));
+    }
+    .cv-envelope-edge { position:absolute; inset:0; z-index:3; border:1px solid rgba(243,216,124,.35); border-radius:5px 5px 12px 12px; pointer-events:none; }
+    .cv-flap {
+      z-index:4; top:auto; bottom:0; height:100%; transform-origin:top;
+      filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));
+    }
+    .cv-flap i {
+      clip-path:polygon(0 0,100% 0,50% 57%);
+      background:linear-gradient(145deg,#74182b,#4b0b18 60%,#300711);
+      border-top:1px solid rgba(243,216,124,.55);
+    }
+    #seal {
+      top:auto; bottom:calc(max(9vh,56px) + min(49vh,390px)*.43);
+      translate:-50% 50%; z-index:6; width:clamp(78px,17vw,104px); height:clamp(78px,17vw,104px);
+      border-radius:50%; border:1px solid rgba(255,238,184,.8);
+      background:radial-gradient(circle at 35% 28%,#f7df9a 0%,#d5a943 42%,#986b25 78%,#6e461b 100%);
+      box-shadow:0 12px 28px rgba(0,0,0,.6),inset 0 0 0 4px rgba(110,70,27,.35),inset 0 0 0 6px rgba(255,244,196,.55),0 0 35px rgba(224,185,105,.25);
+      font-size:clamp(1.15rem,4vw,1.7rem);
+    }
+    #seal::before { content:""; position:absolute; inset:10px; border:1px solid rgba(91,44,19,.55); border-radius:50%; }
+    #hint { top:auto; bottom:max(2.8vh,18px); z-index:5; font-size:.7rem; letter-spacing:.16em; }
+    #bow { top:auto; bottom:calc(max(9vh,56px) + min(49vh,390px) - 34px); width:min(180px,38vw,20vh); z-index:5; filter:drop-shadow(0 8px 12px rgba(0,0,0,.5)); }
+    .cv-av {
+      z-index:5; width:clamp(66px,12vw,126px); height:auto; aspect-ratio:4/5;
+      border:0; border-radius:42% 12% 38% 10%;
+      object-fit:cover; box-shadow:0 16px 30px rgba(0,0,0,.38);
+      outline:1px solid rgba(243,216,124,.42); outline-offset:4px;
+      filter:saturate(.94) drop-shadow(0 5px 12px rgba(0,0,0,.35));
+      animation:avatarDrift 6s ease-in-out infinite;
+    }
+    .cv-av.tl { top:34%; left:5%; transform:rotate(-7deg); }
+    .cv-av.tr { top:34%; right:5%; transform:rotate(7deg); border-radius:12% 42% 10% 38%; }
+    .cv-av.bl { bottom:12%; left:7%; transform:rotate(5deg); }
+    .cv-av.br { bottom:12%; right:7%; transform:rotate(-5deg); border-radius:12% 42% 10% 38%; }
+    @keyframes avatarDrift { 0%,100%{translate:0 0;rotate:0deg} 50%{translate:0 -9px;rotate:1.5deg} }
+    #cover.open .cv-envelope-shell { animation:envelopeLift .95s .12s var(--ease-silk) both; }
+    @keyframes envelopeLift { to{transform:translate(-50%,18vh) scale(.94);opacity:0} }
+    #cover.open .cv-letter { animation:letterRise 1.15s .08s var(--ease-silk) both; }
+    @keyframes letterRise { to{transform:translateY(-65%);opacity:0} }
+    #cover.open .cv-flap { transform:rotateX(178deg); }
+    #cover.open .cv-envelope-pocket { opacity:0; transition:opacity .7s .25s; }
+    #cover.open #seal { opacity:0; transform:translate(-50%,50%) scale(1.8) rotate(-18deg); animation:none; }
+    #cover.open .cv-av { opacity:0; animation:none; }
+    #cover.open .cv-av.tl { transform:translate(-55px,-45px) rotate(-18deg) scale(.78); }
+    #cover.open .cv-av.tr { transform:translate(55px,-45px) rotate(18deg) scale(.78); }
+    #cover.open .cv-av.bl { transform:translate(-55px,45px) rotate(12deg) scale(.78); }
+    #cover.open .cv-av.br { transform:translate(55px,45px) rotate(-12deg) scale(.78); }
+
+    /* The main couple artwork is treated as a cinematic portrait, not a circular badge. */
+    .hero-portrait-stage {
+      position:relative; width:min(88vw,390px); height:clamp(250px,75vw,365px);
+      margin:0 auto 1.5rem; display:flex; align-items:center; justify-content:center;
+      isolation:isolate;
+    }
+    .hero-portrait-glow {
+      position:absolute; inset:12% 8% 0; z-index:-1; border-radius:50%;
+      background:radial-gradient(ellipse,rgba(212,175,55,.24),rgba(224,168,153,.1) 42%,transparent 72%);
+      filter:blur(18px);
+    }
+    .hero-portrait-main {
+      position:relative; z-index:2; width:72%; height:94%; overflow:hidden;
+      border-radius:48% 48% 8% 8% / 34% 34% 8% 8%;
+      border:1px solid rgba(243,216,124,.75);
+      background:linear-gradient(145deg,#6b1423,#25060d);
+      box-shadow:0 22px 45px rgba(0,0,0,.42),0 0 0 7px rgba(212,175,55,.07),0 0 40px rgba(212,175,55,.14);
+    }
+    .hero-portrait-main::after {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(180deg,transparent 55%,rgba(34,5,12,.28));
+      box-shadow:inset 0 0 0 7px rgba(255,248,236,.045);
+    }
+    .hero-portrait-main img { width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+    .hero-side-avatar {
+      position:absolute; z-index:3; width:27%; height:44%; object-fit:cover;
+      border:1px solid rgba(243,216,124,.72);
+      box-shadow:0 14px 28px rgba(0,0,0,.4);
+      filter:saturate(.92);
+      animation:portraitFloat 5.8s ease-in-out infinite;
+    }
+    .hero-side-left { left:0; bottom:9%; border-radius:42% 10% 38% 8%; transform:rotate(-8deg); }
+    .hero-side-right { right:0; top:7%; border-radius:10% 42% 8% 38%; transform:rotate(8deg); animation-delay:-2.8s; }
+    @keyframes portraitFloat { 0%,100%{translate:0 0} 50%{translate:0 -8px} }
+    .hero-portrait-spark { position:absolute; color:#f3d87c; text-shadow:0 0 15px rgba(243,216,124,.65); animation:sparkTwinkle 3.2s ease-in-out infinite; }
+    .hero-spark-one { top:15%; left:13%; font-size:1.25rem; }
+    .hero-spark-two { right:13%; bottom:17%; font-size:1.6rem; animation-delay:-1.6s; }
+    @keyframes sparkTwinkle { 0%,100%{opacity:.35;transform:scale(.8)} 50%{opacity:1;transform:scale(1.12)} }
+    /* Calmer, more deliberate type hierarchy */
+    .hero-names .nm.gold-shimmer { animation-duration:9s; filter:drop-shadow(0 2px 5px rgba(0,0,0,.38)); }
+    .draw-divider { opacity:.58 !important; }
+    @media (max-width:640px) {
+      .cv-names { top:max(8vh,54px); }
+      .cv-names .cv-couple { font-size:clamp(2.25rem,10vw,3.2rem); }
+      .cv-envelope-shell { width:84vw; height:min(43vh,330px); bottom:max(11vh,66px); }
+      #seal { bottom:calc(max(11vh,66px) + min(43vh,330px)*.43); }
+      #bow { bottom:calc(max(11vh,66px) + min(43vh,330px) - 28px); }
+      .cv-av { width:clamp(58px,16vw,88px); }
+      .cv-av.tl,.cv-av.tr { top:37%; }
+      .cv-av.bl,.cv-av.br { bottom:12%; }
+      .cv-letter-kicker { font-size:.42rem; }
+      .cv-letter small { font-size:.43rem; }
+      .hero-portrait-stage { width:min(88vw,340px); height:clamp(245px,78vw,320px); }
+      .hero-portrait-main { width:70%; }
+      .hero-side-avatar { width:29%; height:42%; }
+    }
+    @media (max-height:650px) {
+      .cv-names { top:5vh; }
+      .cv-names .cv-extra:nth-child(2) { display:none; }
+      .cv-envelope-shell { height:42vh; bottom:8vh; }
+      #seal { bottom:calc(8vh + 42vh*.43); }
+      #bow { display:none; }
+      .cv-av.bl,.cv-av.br { display:none; }
+      .cv-av.tl,.cv-av.tr { top:39%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #cover::after,.cv-letter,.cv-av,.hero-side-avatar,.hero-portrait-spark { animation:none !important; }
+      #cover.open .cv-envelope-shell,#cover.open .cv-letter { animation:none !important; }
+    }
+
   </style>
   <noscript><style>#cover { display: none; } body.locked { overflow: auto; }</style></noscript>
 </head>
@@ -595,6 +767,17 @@
   <!-- 0. ENVELOPE OPENER -->
   <div id="cover" role="dialog" aria-label="Wedding invitation envelope. Tap the seal to open.">
     <canvas id="satin" aria-hidden="true"></canvas>
+    <div class="cv-envelope-shell" aria-hidden="true">
+      <div class="cv-letter">
+        <span class="cv-letter-kicker">WITH THE BLESSINGS OF OUR FAMILIES</span>
+        <span class="cv-letter-ornament">✦</span>
+        <strong>శ్రీరస్తు శుభమస్తు</strong>
+        <span class="cv-letter-rule"></span>
+        <small>24 — 25 FEBRUARY 2027 · ONGOLE</small>
+      </div>
+      <div class="cv-envelope-pocket"></div>
+      <div class="cv-envelope-edge"></div>
+    </div>
     <img class="cv-av tl" src="images/cv-tl.jpg" alt="" aria-hidden="true" width="124" height="124" />
     <img class="cv-av tr" src="images/cv-tr.jpg" alt="" aria-hidden="true" width="124" height="124" />
     <img class="cv-av bl" src="images/cv-bl.jpg" alt="" aria-hidden="true" width="124" height="124" />
@@ -753,23 +936,17 @@
           Sreerastu Subhamastu Om.
         </p>
 
-        <!-- Circular Couple Portrait Crest with Rotating Halo Ring -->
-        <div class="relative mx-auto w-48 h-48 sm:w-56 sm:h-56 lg:w-72 lg:h-72 flex items-center justify-center mb-6">
-          <svg class="ring-spin absolute inset-0 w-full h-full text-temple-gold/85" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-            <circle cx="110" cy="110" r="106" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 5"/>
-            <circle cx="110" cy="110" r="98" stroke="#F3D87C" stroke-width="1"/>
-            <circle cx="110" cy="4" r="3.5" fill="#F3D87C"/>
-            <circle cx="110" cy="216" r="3.5" fill="#F3D87C"/>
-            <circle cx="4" cy="110" r="3.5" fill="#F3D87C"/>
-            <circle cx="216" cy="110" r="3.5" fill="#F3D87C"/>
-          </svg>
-          <div class="w-40 h-40 sm:w-48 sm:h-48 lg:w-60 lg:h-60 rounded-full overflow-hidden border-2 border-temple-lightgold shadow-2xl bg-gradient-to-br from-temple-maroon to-temple-deep flex items-center justify-center relative">
+        <!-- Editorial couple portrait: integrated, layered artwork rather than a circular badge -->
+        <div class="hero-portrait-stage" aria-label="Illustrated portraits of Arjun and Vaishnavi">
+          <div class="hero-portrait-glow" aria-hidden="true"></div>
+          <img class="hero-side-avatar hero-side-left" src="images/av-side.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <img class="hero-side-avatar hero-side-right" src="images/av-wink.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <div class="hero-portrait-main">
             <img
               id="heroAvatarImg"
               fetchpriority="high"
               src="images/hero.jpg"
-              alt="Arjun & Vaishnavi Couple Portrait"
-              class="w-full h-full object-cover"
+              alt="Arjun &amp; Vaishnavi Couple Portrait"
               onerror="this.style.display='none'; document.getElementById('heroAvatarFallback').style.display='flex';"
             />
             <div id="heroAvatarFallback" class="hidden w-full h-full flex-col items-center justify-center text-center p-3 bg-gradient-to-b from-[#420912] to-[#2A050B]">
@@ -781,6 +958,8 @@
               <span class="font-decorative gold-shimmer text-2xl font-bold tracking-widest">A &amp; V</span>
             </div>
           </div>
+          <span class="hero-portrait-spark hero-spark-one" aria-hidden="true">✦</span>
+          <span class="hero-portrait-spark hero-spark-two" aria-hidden="true">✧</span>
         </div>
 
         <!-- Couple Hero Names -->
