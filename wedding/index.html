@@ -1267,13 +1267,8 @@
           </div>
         </div>
 
-        <!-- Artwork carousel (swipe sideways) -->
-        <div class="relative">
-          <button type="button" class="gal-arrow" style="left:-.4rem" aria-label="Previous photos" onclick="scrollGallery(-1)">&#8249;</button>
-          <div id="galleryGrid" class="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-pl-1 no-scrollbar pb-1 -mx-1 px-1"></div>
-          <button type="button" class="gal-arrow" style="right:-.4rem" aria-label="Next photos" onclick="scrollGallery(1)">&#8250;</button>
-        </div>
-        <div id="galleryDots" class="flex justify-center items-center gap-1.5 mt-3" aria-hidden="true"></div>
+        <!-- Curated photo gallery grid -->
+        <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"></div>
 
         <!-- Google Photos album preview (thumbnails are self-hosted copies) -->
         <a href="https://photos.app.goo.gl/7wUbvxH2PQKCxaFW8" target="_blank" rel="noopener noreferrer"
@@ -2129,15 +2124,14 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.setAttribute('aria-label', title);
-        card.className = 'gallery-item skel group relative shrink-0 snap-start h-72 sm:h-96 lg:h-[30rem] rounded-2xl overflow-hidden border border-temple-gold/45 bg-temple-deep';
-        if (item.ar) card.style.aspectRatio = item.ar;
+        card.className = 'gallery-item skel group relative block w-full aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden border border-temple-gold/45 bg-temple-deep';
         card.onclick = () => openLightbox(index);
 
         const img = document.createElement('img');
         img.alt = title;
         img.loading = 'lazy';
         img.decoding = 'async';
-        img.className = 'fade-img h-full ' + (item.ar ? 'w-full' : 'w-auto max-w-none') + ' object-cover transition-transform duration-500 group-hover:scale-105';
+        img.className = 'fade-img absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105';
         const reveal = () => { img.classList.add('loaded'); card.classList.add('ready'); setTimeout(() => card.classList.remove('skel', 'ready'), 800); };
         img.onload = reveal;
         img.onerror = () => { card.classList.add('ready'); };
@@ -2155,35 +2149,6 @@
         grid.appendChild(card);
       });
       buildGalleryDots();
-    }
-
-    function scrollGallery(dir) {
-      const grid = document.getElementById('galleryGrid');
-      grid.scrollBy({ left: dir * grid.clientWidth * 0.85, behavior: 'smooth' });
-    }
-
-    function buildGalleryDots() {
-      const grid = document.getElementById('galleryGrid');
-      const dots = document.getElementById('galleryDots');
-      if (!grid || !dots) return;
-      dots.innerHTML = '';
-      availableImages.forEach((_, i) => {
-        const d = document.createElement('button');
-        d.type = 'button';
-        d.className = 'gal-dot';
-        d.tabIndex = -1;
-        d.onclick = () => grid.children[i]?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
-        dots.appendChild(d);
-      });
-      const sync = () => {
-        const left = grid.scrollLeft + 4;
-        let idx = 0;
-        [...grid.children].forEach((c, i) => { if (c.offsetLeft - grid.offsetLeft <= left + 40) idx = i; });
-        if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4) idx = grid.children.length - 1;
-        [...dots.children].forEach((d, i) => d.classList.toggle('active', i === idx));
-      };
-      grid.onscroll = () => requestAnimationFrame(sync);
-      sync();
     }
 
     function lightboxTitle(item) { return currentLang === 'en' ? item.titleEn : item.titleTe; }
