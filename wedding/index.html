@@ -1410,7 +1410,7 @@
       <!-- Final blessing moment: swipe upward at the bottom to shower the couple with flowers. -->
       <section id="blessingMoment" class="mt-10 mb-4 text-center reveal">
         <div class="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-temple-gold/55 bg-temple-deep shadow-2xl">
-          <img src="images/story-couple.jpg" alt="Arjun and Vaishnavi" loading="lazy" decoding="async"
+          <img id="blessingPhoto" src="images/story-couple.jpg" alt="Arjun and Vaishnavi" loading="lazy" decoding="async"
                class="block w-full aspect-[4/3] object-cover object-center" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#18070b]/95 via-[#18070b]/25 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 px-5 pb-6 pt-16">
@@ -2413,6 +2413,7 @@
           }
           const d = Math.exp(-p.drag * dt); p.vx *= d; p.vy *= d; p.vy -= p.buoy * dt;
           p.x += (p.vx + Math.sin(p.t * p.sf + p.phase) * p.sway) * dt; p.y += p.vy * dt;
+          if (p.type === 'akshata' && p.bounds && p.y > p.bounds.bottom + 8) { ps.splice(i, 1); continue; }
           ctx.globalAlpha = Math.max(0, alpha);
           if (p.type === 'heart') {
             const sc = p.size * easeOutBack(Math.min(1, p.t / p.pop)) * (k > .7 ? 1 - (k - .7) * .8 : 1) * (p.beat ? 1 + Math.sin(p.t * 9) * .05 : 1);
@@ -2431,9 +2432,11 @@
             ctx.beginPath(); ctx.moveTo(0, bh * .38); ctx.quadraticCurveTo(sway * 9, bh * .38 + p.string * .55, -sway * 5, bh * .38 + p.string); ctx.stroke();
             ctx.drawImage(p.spr, -bw / 2, -bh * .41, bw, bh); ctx.restore();
           } else if (p.type === 'akshata') {
-            // Tiny rice grains lightly coated in turmeric, like traditional Telugu Akshinthalu.
+            // Clip each grain to the couple photograph so the shower stays inside the frame.
+            const b = p.bounds;
             const sway = Math.sin(p.t * p.sf + p.phase);
-            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot + sway * .16);
+            ctx.save(); ctx.beginPath(); ctx.rect(b.left, b.top, b.width, b.height); ctx.clip();
+            ctx.translate(p.x, p.y); ctx.rotate(p.rot + sway * .16);
             ctx.globalAlpha *= 0.96;
             ctx.fillStyle = p.color; ctx.shadowColor = '#E9C65B'; ctx.shadowBlur = 2;
             ctx.beginPath(); ctx.ellipse(0, 0, p.size * .48, p.size * 1.45, 0, 0, Math.PI * 2); ctx.fill();
@@ -2474,14 +2477,19 @@
         }
       }
       function akshata(amount = 180) {
+        const photo = document.getElementById('blessingPhoto');
+        if (!photo) return;
+        const b = photo.getBoundingClientRect();
+        if (!b.width || !b.height) return;
+        const bounds = { left: b.left, top: b.top, right: b.right, bottom: b.bottom, width: b.width, height: b.height };
         const colors = ['#F5E7B0', '#EBCB62', '#FFF3CF', '#E7D18A', '#F8EBC8'];
         const n = reducedHeartMotion ? 28 : Math.min(240, amount);
         for (let i = 0; i < n; i++) {
-          add({ type: 'akshata', x: rnd(-20, W + 20), y: rnd(-H * .65, -12),
-            vx: rnd(-42, 42), vy: rnd(70, 190), drag: .12, buoy: -28,
-            sway: rnd(7, 22), sf: rnd(1.5, 3.4), phase: rnd(0, 6.3),
+          add({ type: 'akshata', bounds, x: rnd(bounds.left + 3, bounds.right - 3), y: rnd(bounds.top - bounds.height * .8, bounds.top - 3),
+            vx: rnd(-18, 18), vy: rnd(75, 175), drag: .12, buoy: -18,
+            sway: rnd(5, 15), sf: rnd(1.5, 3.4), phase: rnd(0, 6.3),
             size: rnd(2.1, 4.1), rot: rnd(-Math.PI, Math.PI), color: pick(colors),
-            t: 0, life: rnd(3.2, 5.2), fadeAt: .88, delay: rnd(0, 1.1) });
+            t: 0, life: rnd(3.2, 5.2), fadeAt: .88, delay: rnd(0, .9) });
         }
       }
       function grand(x, y) {
