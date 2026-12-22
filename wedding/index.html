@@ -1416,7 +1416,7 @@
           <div class="absolute inset-x-0 bottom-0 px-5 pb-6 pt-16">
             <p class="font-decorative gold-shimmer text-xl sm:text-2xl mb-2" data-i18n="blessingMessage">May your blessings bloom around us, always.</p>
             <p class="text-temple-ivory/90 text-xs sm:text-sm mb-4" data-i18n="blessingHint">Swipe up to shower us with flowers</p>
-            <button id="blessingButton" type="button" onclick="sendBlessings()"
+            <button id="blessingButton" type="button"
                     class="inline-flex items-center gap-2 rounded-full border border-temple-lightgold/80 bg-black/35 px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wider text-temple-lightgold hover:bg-temple-gold/20 transition-colors">
               <span aria-hidden="true">✿</span><span data-i18n="blessingButton">Send your blessings</span><span aria-hidden="true">✿</span>
             </button>
@@ -2504,35 +2504,54 @@
     })();
     function burstHearts(x, y, count = 6, strength = 1, soft = false) { return LoveFx.burst(x, y, count, strength, soft); }
     function burstBalloons(x, y, amount = 9) { LoveFx.balloons(x, y, amount); }
-    let blessingTriggered = false;
+    let lastBlessingAt = 0;
     function sendBlessings() {
-      if (blessingTriggered) return;
-      blessingTriggered = true;
+      // A short debounce prevents one physical gesture from firing twice,
+      // while allowing every later swipe or button press to shower flowers again.
+      const now = Date.now();
+      if (now - lastBlessingAt < 500) return;
+      lastBlessingAt = now;
+
       LoveFx.petals(150);
       burstHearts(innerWidth / 2, innerHeight * .72, 24, 1.15);
       burstBalloons(innerWidth / 2, innerHeight * .78, 12);
       const hint = document.querySelector('[data-i18n="blessingHint"]');
       if (hint) hint.textContent = currentLang === 'en' ? 'Thank you for your blessings ♥' : 'మీ ఆశీస్సులకు ధన్యవాదాలు ♥';
-      const button = document.getElementById('blessingButton');
-      if (button) button.disabled = true;
     }
+
+    // Listen across the page: once the visitor is at the very bottom,
+    // every deliberate upward swipe triggers another flower shower.
     (function initBlessingSwipe() {
-      const section = document.getElementById('blessingMoment');
-      if (!section) return;
       let startY = null;
       let startX = null;
-      section.addEventListener('touchstart', e => {
-        startY = e.changedTouches[0].clientY;
-        startX = e.changedTouches[0].clientX;
+      let startedAtBottom = false;
+      const atPageEnd = () => {
+        const pageHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        return window.innerHeight + window.scrollY >= pageHeight - 90;
+      };
+
+      document.addEventListener('touchstart', e => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const touch = e.changedTouches[0];
+        startY = touch.clientY;
+        startX = touch.clientX;
+        startedAtBottom = atPageEnd();
       }, { passive: true });
-      section.addEventListener('touchend', e => {
-        if (startY === null) return;
-        const dy = e.changedTouches[0].clientY - startY;
-        const dx = Math.abs(e.changedTouches[0].clientX - startX);
-        startY = null; startX = null;
-        const atPageEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-        if (atPageEnd && dy < -45 && dx < 90) sendBlessings();
+
+      document.addEventListener('touchend', e => {
+        if (startY === null || !e.changedTouches || !e.changedTouches.length) return;
+        const touch = e.changedTouches[0];
+        const dy = touch.clientY - startY;
+        const dx = Math.abs(touch.clientX - startX);
+        const wasAtBottom = startedAtBottom || atPageEnd();
+        startY = null;
+        startX = null;
+        startedAtBottom = false;
+        if (wasAtBottom && dy < -40 && dx < 100) sendBlessings();
       }, { passive: true });
+
+      const button = document.getElementById('blessingButton');
+      if (button) button.addEventListener('click', sendBlessings);
     })();
 
     // Pointer events cover finger taps, stylus and mouse clicks without double-firing.
