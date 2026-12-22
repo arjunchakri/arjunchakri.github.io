@@ -178,6 +178,30 @@
     .theme-reception .btn-gold { background: linear-gradient(135deg, #FBD3DE 0%, #E58AA6 55%, #B5476B 100%); color: #3a0a22; }
     .theme-wedding .btn-gold { color: #06281d; }
 
+
+    /* Floating music control */
+    #musicBtn {
+      position: fixed; z-index: 55; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
+      width: 52px; height: 52px; border-radius: 50%; display: none; align-items: center; justify-content: center;
+      background: rgba(42,5,11,.88); border: 1.5px solid #D4AF37; color: #F3D87C; cursor: pointer;
+      backdrop-filter: blur(8px); box-shadow: 0 8px 22px rgba(0,0,0,.5);
+      transition: transform .25s, background-color .25s;
+    }
+    #musicBtn.ready { display: flex; }
+    #musicBtn:hover { transform: scale(1.07); background: rgba(74,10,20,.95); }
+    #musicBtn:focus-visible { outline: 2px solid #FFF4C4; outline-offset: 3px; }
+    #musicBtn svg { width: 22px; height: 22px; }
+    #musicBtn .ic-play { display: none; }
+    #musicBtn.paused .ic-play { display: block; }
+    #musicBtn.paused .ic-pause { display: none; }
+    #musicBtn::after {
+      content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none;
+      border: 1px solid rgba(243,216,124,.6); opacity: 0; animation: musicRing 2.6s ease-out infinite;
+    }
+    #musicBtn.paused::after { animation: none; }
+    @keyframes musicRing { 0% { transform: scale(.9); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { #musicBtn::after { animation: none; } }
+
     /* Silk Ivory Panel for Bride & Groom */
     .ivory-panel {
       background: linear-gradient(180deg, #FFF8EC 0%, #F9EBD0 100%);
@@ -595,6 +619,12 @@
     <p id="hint">Tap the seal to open &bull; <span class="font-teluguBody normal-case tracking-normal">ముద్రను తాకండి</span></p>
   </div>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <audio id="bgm" src="audio/srirastu-subhamastu.mp3" loop preload="metadata"></audio>
+  <button id="musicBtn" type="button" class="paused" aria-label="Pause music" title="Srirastu Subhamastu">
+    <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
+    <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>
+  </button>
+
 
   <!-- Ambient Floating Golden Lotus Petals & Bokeh -->
   <div id="petalLayer" class="petal-layer" aria-hidden="true"></div>
@@ -2103,6 +2133,7 @@
 
       function openInvite(skip) {
         if (opened) return; opened = true;
+        if (window.startMusic) window.startMusic();
         cover.classList.add('open');
         if (!calm && !skip) requestAnimationFrame(t => fall(t, t));
         setTimeout(() => {
@@ -2118,6 +2149,53 @@
       document.getElementById('seal').addEventListener('click', () => openInvite(false));
       document.getElementById('skipOpen').addEventListener('click', () => openInvite(true));
       document.getElementById('seal').focus({ preventScroll: true });
+    })();
+
+
+    // Background music: starts when the envelope is opened (a user gesture), floating pause/play button
+    (function initMusic() {
+      const audio = document.getElementById('bgm');
+      const btn = document.getElementById('musicBtn');
+      if (!audio || !btn) return;
+      const LABEL = { pause: 'Pause music', play: 'Play music' };
+      let wantPlaying = false, fadeTimer;
+      const sync = () => {
+        const playing = !audio.paused;
+        btn.classList.toggle('paused', !playing);
+        btn.setAttribute('aria-label', playing ? LABEL.pause : LABEL.play);
+        btn.setAttribute('aria-pressed', String(playing));
+      };
+      const fadeTo = (target, ms) => {
+        clearInterval(fadeTimer);
+        const steps = 20, from = audio.volume, d = (target - from) / steps;
+        let n = 0;
+        fadeTimer = setInterval(() => {
+          audio.volume = Math.min(1, Math.max(0, audio.volume + d));
+          if (++n >= steps) { clearInterval(fadeTimer); audio.volume = target; if (!target) audio.pause(); }
+        }, ms / steps);
+      };
+      const play = () => {
+        audio.volume = 0;
+        const p = audio.play();
+        if (p && p.then) p.then(() => { fadeTo(.6, 1800); sync(); }).catch(sync);
+        wantPlaying = true;
+      };
+      const ready = () => { btn.classList.add('ready'); sync(); };
+      audio.addEventListener('loadedmetadata', ready);
+      audio.addEventListener('canplay', ready);
+      audio.addEventListener('error', () => btn.classList.remove('ready'));
+      audio.addEventListener('play', sync);
+      audio.addEventListener('pause', sync);
+      btn.addEventListener('click', () => {
+        if (audio.paused) { wantPlaying = true; audio.volume = .6; audio.play().catch(() => {}); }
+        else { wantPlaying = false; audio.pause(); }
+        sync();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) audio.pause();
+        else if (wantPlaying) audio.play().catch(() => {});
+      });
+      window.startMusic = play;
     })();
 
     document.addEventListener('DOMContentLoaded', () => {
