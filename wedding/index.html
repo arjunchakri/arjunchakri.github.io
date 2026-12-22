@@ -701,7 +701,7 @@
       filter:blur(18px);
     }
     .hero-portrait-main {
-      position:relative; z-index:2; width:72%; height:94%; overflow:hidden;
+      position:relative; z-index:2; width:88%; height:100%; overflow:hidden;
       border-radius:48% 48% 8% 8% / 34% 34% 8% 8%;
       border:1px solid rgba(243,216,124,.75);
       background:linear-gradient(145deg,#6b1423,#25060d);
@@ -742,8 +742,8 @@
       .cv-letter-kicker { font-size:.42rem; }
       .cv-letter small { font-size:.43rem; }
       .hero-portrait-stage { width:min(88vw,340px); height:clamp(245px,78vw,320px); }
-      .hero-portrait-main { width:70%; }
-      .hero-side-avatar { width:29%; height:42%; }
+      .hero-portrait-main { width:90%; height:100%; }
+      .hero-side-avatar { display:none; }
     }
     @media (max-height:650px) {
       .cv-names { top:5vh; }
@@ -939,8 +939,7 @@
         <!-- Editorial couple portrait: integrated, layered artwork rather than a circular badge -->
         <div class="hero-portrait-stage" aria-label="Illustrated portraits of Arjun and Vaishnavi">
           <div class="hero-portrait-glow" aria-hidden="true"></div>
-          <img class="hero-side-avatar hero-side-left" src="images/av-side.jpg" alt="" aria-hidden="true" loading="lazy" />
-          <img class="hero-side-avatar hero-side-right" src="images/av-wink.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <!-- Keep the main couple photograph unobstructed; decorative side avatars removed. -->
           <div class="hero-portrait-main">
             <img
               id="heroAvatarImg"
@@ -2186,7 +2185,6 @@
     const reducedHeartMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function burstHearts(x, y, count = 6, strength = 1) {
-      if (document.body.classList.contains('locked')) return;
       const total = reducedHeartMotion ? Math.min(2, count) : count;
       for (let i = 0; i < total; i++) {
         const h = document.createElement('span');
@@ -2205,9 +2203,11 @@
     }
 
     // Pointer events cover finger taps, stylus and mouse clicks without double-firing.
+    // Ignore secondary mouse buttons, but let the envelope and the invitation both react.
     addEventListener('pointerdown', e => {
+      if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
       lastPointer = { x: e.clientX, y: e.clientY };
-      if (e.isPrimary) burstHearts(e.clientX, e.clientY, 6);
+      burstHearts(e.clientX, e.clientY, e.pointerType === 'touch' ? 7 : 5);
     }, { passive: true });
 
     // Scroll produces a gentle trail rather than a burst on every scroll event.
