@@ -1765,6 +1765,14 @@
       const blessingsHeading = document.querySelector('[data-i18n="blessingsTitle"]');
       if (blessingsHeading) blessingsHeading.closest('section').classList.add('hidden');
       document.title = 'Vaishnavi & Arjun | Wedding Invitation';
+      document.querySelector('meta[name="description"]')?.setAttribute('content', 'Wedding Invitation of Chi.Sow. Vaishnavi & Chi. Arjun Chakravarthy — Wedding: Feb 24, 2027, 6:00 P.M. | Muhurtham: Feb 25, 2027 at 3:19 A.M. IST');
+      document.querySelector('meta[property="og:site_name"]')?.setAttribute('content', 'Vaishnavi & Arjun Wedding');
+      document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', 'Vaishnavi & Arjun | Wedding Invitation');
+      const coverCouple = document.querySelector('.cv-couple');
+      if (coverCouple) coverCouple.innerHTML = 'Vaishnavi<br><span style="margin-right:.22em">&amp;</span>Arjun';
+      const calendarTitle = document.querySelector('[data-i18n="titleEn"]');
+      document.querySelectorAll('[data-i18n="titleEn"]').forEach(el => { el.textContent = 'Vaishnavi & Arjun'; });
+      document.querySelectorAll('[data-i18n="titleTe"]').forEach(el => { el.textContent = 'వైష్ణవి & అర్జున్'; });
       const heroNames = document.querySelector('.hero-names');
       if (heroNames) heroNames.setAttribute('aria-label', 'Vaishnavi and Arjun');
       const ogTitle = document.querySelector('meta[property="og:title"]');
