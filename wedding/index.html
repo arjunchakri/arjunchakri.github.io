@@ -729,6 +729,22 @@
     .cv-av.bl { bottom:12%; left:7%; transform:rotate(5deg); }
     .cv-av.br { bottom:12%; right:7%; transform:rotate(-5deg); border-radius:12% 42% 10% 38%; }
     @keyframes avatarDrift { 0%,100%{translate:0 0;rotate:0deg} 50%{translate:0 -9px;rotate:1.5deg} }
+    /* Keep the couple's names visually present while the envelope leaves. */
+    .cv-names { z-index: 8; }
+    .cv-name-flight {
+      position:fixed; z-index:10001; margin:0; pointer-events:none; text-align:center;
+      color:#F3D87C; font-family:'Great Vibes','Allura',cursive; font-weight:700;
+      line-height:1.08; white-space:nowrap; filter:drop-shadow(0 3px 12px rgba(0,0,0,.72));
+      background:linear-gradient(100deg,#b88925 5%,#fff1ad 28%,#d4af37 48%,#fff4c4 68%,#b88925 92%);
+      background-size:220% auto; background-clip:text; -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent; will-change:transform,opacity;
+    }
+    #cover.open .cv-names { animation:coverNamesGlow .7s ease both; }
+    @keyframes coverNamesGlow {
+      0% { filter:drop-shadow(0 2px 6px rgba(0,0,0,.7)); }
+      45% { filter:drop-shadow(0 0 18px rgba(243,216,124,.95)); }
+      100% { filter:drop-shadow(0 2px 9px rgba(0,0,0,.72)); }
+    }
     #cover.open .cv-envelope-shell { animation:envelopeLift .95s .12s var(--ease-silk) both; }
     @keyframes envelopeLift { to{transform:translate(-50%,18vh) scale(.94);opacity:0} }
     #cover.open .cv-letter { animation:letterRise 1.15s .08s var(--ease-silk) both; }
@@ -2711,6 +2727,35 @@
         burstHearts(burstX, burstY, 22, 1.25);
         burstBalloons(burstX, burstY, 22);
         setTimeout(() => { burstHearts(innerWidth/2, innerHeight*.42, 16, 1.35); burstBalloons(innerWidth/2, innerHeight*.42, 14); }, 380);
+
+        // Carry the names from the envelope into the invitation hero instead of letting
+        // them disappear with the envelope artwork.
+        const sourceNames = cover.querySelector('.cv-couple');
+        const heroNames = document.querySelector('.hero-names');
+        if (!skip && !calm && sourceNames && heroNames && sourceNames.animate) {
+          const from = sourceNames.getBoundingClientRect();
+          const to = heroNames.getBoundingClientRect();
+          const flight = sourceNames.cloneNode(true);
+          flight.className = 'cv-name-flight';
+          flight.removeAttribute('style');
+          flight.style.left = from.left + 'px';
+          flight.style.top = from.top + 'px';
+          flight.style.width = from.width + 'px';
+          flight.style.fontSize = getComputedStyle(sourceNames).fontSize;
+          flight.style.letterSpacing = getComputedStyle(sourceNames).letterSpacing;
+          flight.style.transformOrigin = 'top left';
+          document.body.appendChild(flight);
+          const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+          const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+          const scale = Math.min(1, Math.max(.48, to.width / Math.max(from.width, 1) * .92));
+          const motion = flight.animate([
+            { transform:'translate3d(0,0,0) scale(1)', opacity:1, filter:'brightness(1)' },
+            { transform:'translate3d(' + (dx*.58) + 'px,' + (dy*.58) + 'px,0) scale(' + (1+(scale-1)*.58) + ')', opacity:1, filter:'brightness(1.28)', offset:.68 },
+            { transform:'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + scale + ')', opacity:.96, filter:'brightness(1)' }
+          ], { duration:1950, easing:'cubic-bezier(.2,.78,.18,1)', fill:'forwards' });
+          motion.onfinish = () => flight.remove();
+          motion.oncancel = () => flight.remove();
+        }
         cover.classList.add('open');
         if (!calm && !skip) requestAnimationFrame(t => fall(t, t));
         setTimeout(() => {
